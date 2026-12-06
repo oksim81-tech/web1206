@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>삼성전자 2026년 3분기 실적 — 인터랙티브 재무 브리핑</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Signature Left Binder Index Rail (DESIGN.md) -->
+  <aside class="binder-rail" aria-label="섹션 바인더 인덱스">
+    <div class="rail-brand">
+      <div class="rail-accent-cap"></div>
+      <span class="rail-vertical-label">SAMSUNG · Q3</span>
+    </div>
+
+    <nav class="rail-nav">
+      <a href="#cover" class="rail-btn active" data-target="cover">표지<span class="rail-tooltip">표지 · 핵심 요약</span></a>
+      <a href="#agenda" class="rail-btn" data-target="agenda">목차<span class="rail-tooltip">4대 분석 목차</span></a>
+      <a href="#motion" class="rail-btn" data-target="motion">영상<span class="rail-tooltip">모션그래픽 MP4 재생</span></a>
+      <a href="#sec1" class="rail-btn" data-target="sec1" data-theme="sec1">1<span class="rail-tooltip">1. 전사 손익 도약</span></a>
+      <a href="#sec2" class="rail-btn" data-target="sec2" data-theme="sec2">2<span class="rail-tooltip">2. DS vs DX 부문실적</span></a>
+      <a href="#sec3" class="rail-btn" data-target="sec3" data-theme="sec3">3<span class="rail-tooltip">3. 재무상태표 · 순현금</span></a>
+      <a href="#sec4" class="rail-btn" data-target="sec4" data-theme="sec4">4<span class="rail-tooltip">4. 현금흐름 · 주주환원</span></a>
+      <a href="#explorer" class="rail-btn" data-target="explorer">탐색<span class="rail-tooltip">재무지표 검색·필터</span></a>
+      <a href="#cards" class="rail-btn" data-target="cards">카드<span class="rail-tooltip">1:1 카드뉴스 4장</span></a>
+      <a href="#archive" class="rail-btn" data-target="archive">PDF<span class="rail-tooltip">요약 PDF · 자료 다운로드</span></a>
+    </nav>
+
+    <a href="assets/삼성전자_2026_3분기_실적발표자료.pdf" download="삼성전자_2026_3분기_실적발표자료.pdf" class="rail-download-btn" title="삼성전자 요약 PDF 다운로드" aria-label="삼성전자 요약 PDF 다운로드">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div id="readingProgressFill" class="reading-progress-fill"></div>
+  </div>
+
+  <!-- Main Canvas -->
+  <main class="main-canvas">
+
+    <!-- Pattern A: Layered Binder Cover -->
+    <section id="cover" class="section-block" data-rail-theme="cover">
+      <div class="cover-frame">
+        <div class="cover-spine" aria-hidden="true">
+          <div class="spine-layer-outer">
+            <div class="spine-accent-top"><span>Q3 Report</span></div>
+            <div class="spine-beige-bottom"></div>
+          </div>
+          <div class="spine-layer-inner">
+            <div class="spine-sky-top"></div>
+            <div class="spine-cream-bottom"></div>
+          </div>
+        </div>
+
+        <div class="cover-content">
+          <div class="cover-topbar">
+            <span class="cover-doc-tag">DART 제58기 3분기 · 별도재무제표 요약</span>
+            <span class="cover-wordmark">SAMSUNG ELECTRONICS · Q3 2026</span>
+          </div>
+
+          <div class="cover-hero">
+            <h1 class="cover-title-bold">삼성전자 2026년 3분기 실적 브리핑</h1>
+            <p class="cover-title-light">누적 매출 <strong>433.8조 원</strong> · 영업이익 <strong>237.4조 원</strong> (22.4배 도약)</p>
+            <p class="cover-subtitle">
+              DS(반도체) 부문의 초호황이 이끈 압도적 수익성(영업이익률 54.7%)과
+              총차입금 71.6% 감축(순현금 59.0조 원), 대규모 설비투자(45.7조) 및 주주환원(34.4조) 흐름을 한눈에 탐색하세요.
+            </p>
+
+            <div class="cover-actions">
+              <a href="assets/삼성전자_2026_3분기_실적발표자료.pdf" download="삼성전자_2026_3분기_실적발표자료.pdf" class="btn-pill btn-pill-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                요약 PDF 다운로드
+              </a>
+              <a href="#motion" id="heroPlayVideoBtn" class="btn-pill btn-pill-blue">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                모션그래픽 영상 재생
+              </a>
+              <button type="button" class="btn-pill" data-open-pdf="assets/삼성전자_2026_3분기_실적발표자료.pdf" data-pdf-title="삼성전자 2026년 3분기 실적 시각화 요약 PDF">
+                요약 PDF 바로보기
+              </button>
+              <a href="assets/삼성전자_2026_3분기_재무제표_분석.xlsx" download="삼성전자_2026_3분기_재무제표_분석.xlsx" class="btn-pill btn-pill-green">
+                엑셀 재무분석표(.xlsx)
+              </a>
+            </div>
+          </div>
+
+          <div class="cover-meta">
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">SOURCE.</span>
+                <span>DART [삼성전자]분기검토보고서 (2026. 11. 16. 공시 · 삼정회계법인 적정)</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">PERIOD.</span>
+                <span>제58기 3분기 누적 (2026. 01. 01 ~ 2026. 09. 30 · 별도 기준)</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">AUTHOR.</span>
+                <span>도담인재창의교육원 · 박옥심 강사 (AI 역량강화 실전 시각화)</span>
+              </div>
+            </div>
+
+            <blockquote class="cover-quote">
+              “본업에서 창출한 156.5조 원의 영업현금으로 설비투자(45.7조), 차입금 상환(27.8조), 배당·자사주 환원(34.4조)을
+              외부 차입 없이 모두 소화하며 초우량 재무 체력을 구축했습니다.”
+              <cite>— 제58기 3분기 별도재무제표 핵심 요약</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Pattern B: KPI Strip + 4-Column Folder AGENDA -->
+    <section id="agenda" class="section-block" data-rail-theme="agenda">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge">00</div>
+          <div>
+            <p class="section-eyebrow">AGENDA · 2026년 3분기 핵심 지표 한눈에 보기</p>
+            <h2 class="section-title">수익성 · 사업부문 · 재무건전성 · 현금흐름 4대 폴더 분석</h2>
+          </div>
+        </div>
+        <span class="pill">별도재무제표 · 1~9월 누적 기준</span>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">1~9월 누적 매출액</span>
+          <span class="kpi-value">433.8조 원</span>
+          <span class="kpi-delta">전년 173.1조 대비 +150.6%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">1~9월 누적 영업이익</span>
+          <span class="kpi-value">237.4조 원</span>
+          <span class="kpi-delta">전년비 22.4배 · 이익률 54.7%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">9월 말 자산총계</span>
+          <span class="kpi-value">535.4조 원</span>
+          <span class="kpi-delta">부채비율 25.7% · 순현금 59.0조</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">영업현금 · 주주환원</span>
+          <span class="kpi-value">156.5조 / 34.4조</span>
+          <span class="kpi-delta">FCF 108.7조 · 배당+자사주 확대</span>
+        </div>
+      </div>
+
+      <div id="agendaGrid" class="agenda-grid"></div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Motion Graphics MP4 Showcase -->
+    <section id="motion" class="section-block" data-rail-theme="motion">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge badge-sec1">▶</div>
+          <div>
+            <p class="section-eyebrow">MOTION GRAPHIC · 한국어 나레이션 &amp; BGM 브리핑 영상</p>
+            <h2 class="section-title">삼성전자 3분기 실적 핵심 시각화를 3분 모션그래픽으로 재생하세요</h2>
+          </div>
+        </div>
+        <span class="pill pill-sec1">Full HD 1080p · 14.7MB · 3분 24초</span>
+      </div>
+
+      <div id="videoLayout" class="video-layout">
+        <div class="folder-card theme-sec1-soft">
+          <div class="folder-tab">VIDEO PLAYER · 삼성전자_2026_3분기_실적발표_모션그래픽.mp4</div>
+          <div class="folder-body">
+            <div class="video-wrapper">
+              <video id="samsungVideo" controls playsinline preload="metadata" poster="assets/video_poster.jpg">
+                <source src="assets/삼성전자_2026_3분기_실적발표_모션그래픽.mp4" type="video/mp4" />
+                브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="video-controls-bar">
+              <div class="video-ctrl-group">
+                <button type="button" id="btnVideoPlay" class="btn-pill btn-pill-primary btn-pill-sm">▶ 재생</button>
+                <button type="button" id="btnVideoMute" class="btn-pill btn-pill-sm">🔊 음소거</button>
+                <button type="button" id="btnVideoTheater" class="btn-pill btn-pill-sm">⛶ 크게 보기</button>
+                <span id="videoTimeDisplay" style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-left:4px;">00:00 / 03:24</span>
+              </div>
+              <div class="video-ctrl-group" aria-label="재생 속도 조절">
+                <span style="font-size:12px;font-weight:700;color:var(--text-muted);">속도</span>
+                <button type="button" class="speed-btn" data-speed="0.8">0.8x</button>
+                <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="folder-card">
+          <div class="folder-tab">VIDEO CHAPTERS · 구간 바로 이동</div>
+          <div class="folder-body" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">
+                챕터를 클릭하면 해당 슬라이드 해설 시점으로 즉시 이동합니다.
+              </p>
+              <ul id="videoChapters" class="video-chapters"></ul>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border-subtle);">
+              <a href="assets/삼성전자_2026_3분기_실적발표자료.pdf" download="삼성전자_2026_3분기_실적발표자료.pdf" class="btn-pill btn-pill-primary btn-pill-sm" style="flex:1;">
+                요약 PDF 다운로드
+              </a>
+              <a href="assets/삼성전자_2026_3분기_실적발표_모션그래픽.mp4" download="삼성전자_2026_3분기_실적발표_모션그래픽.mp4" class="btn-pill btn-pill-sm" style="flex:1;">
+                MP4 영상 저장
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Section 1 (Sky Blue): 전사 손익 도약 -->
+    <section id="sec1" class="section-block" data-rail-theme="sec1">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge badge-sec1">01</div>
+          <div>
+            <p class="section-eyebrow">SECTION 01 · PROFITABILITY LEAP (손익계산서)</p>
+            <h2 class="section-title">3분기 영업이익률 58.6%, 누적 순이익은 전년 대비 9배 도약했습니다</h2>
+          </div>
+        </div>
+        <div class="toggle-group" id="incomePeriodToggle" role="tablist" aria-label="손익 기간 선택">
+          <button type="button" class="toggle-btn active" data-period="cum">1~9월 누적</button>
+          <button type="button" class="toggle-btn" data-period="q3">3분기 단일 (3개월)</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="folder-card theme-sec1-soft">
+          <div class="folder-tab" id="incomeChartTab">INCOME COMPARISON · 2025 vs 2026 (1~9월 누적, 조 원)</div>
+          <div class="folder-body">
+            <div id="incomeChartBox" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="folder-card theme-sec1">
+          <div class="folder-tab">MARGIN &amp; EPS · 수익성 비율</div>
+          <div class="folder-body">
+            <div id="marginList" class="margin-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Section 2 (Sage Green): 사업부문별 실적 -->
+    <section id="sec2" class="section-block" data-rail-theme="sec2">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge badge-sec2">02</div>
+          <div>
+            <p class="section-eyebrow">SECTION 02 · SEGMENT PERFORMANCE (주석 27: DS vs DX)</p>
+            <h2 class="section-title">DS(반도체) 부문이 영업이익률 69.9%로 전사 실적을 압도적으로 견인했습니다</h2>
+          </div>
+        </div>
+        <div class="toggle-group" id="segPeriodToggle" role="tablist" aria-label="부문 실적 기간 선택">
+          <button type="button" class="toggle-btn active" data-period="cum">1~9월 누적</button>
+          <button type="button" class="toggle-btn" data-period="q3">3분기 단일</button>
+        </div>
+      </div>
+
+      <div class="grid-2-eq">
+        <div class="folder-card theme-sec2">
+          <div class="folder-tab">DS 부문 · 메모리 · 파운드리 · System LSI</div>
+          <div class="folder-body" id="dsCardBody"></div>
+        </div>
+
+        <div class="folder-card theme-sec2-soft">
+          <div class="folder-tab">DX 부문 · 모바일 · TV · 가전 (별도 기준)</div>
+          <div class="folder-body" id="dxCardBody"></div>
+        </div>
+      </div>
+
+      <div class="folder-card" style="margin-top:18px;">
+        <div class="folder-tab">SEGMENT BAR COMPARISON · 부문별 규모 및 EBITDA 비교</div>
+        <div class="folder-body">
+          <div id="segBarCompare" class="bar-compare"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Section 3 (Warm Taupe): 재무상태표 & 건전성 -->
+    <section id="sec3" class="section-block" data-rail-theme="sec3">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge badge-sec3">03</div>
+          <div>
+            <p class="section-eyebrow">SECTION 03 · BALANCE SHEET &amp; STABILITY (2026.09.30 기준)</p>
+            <h2 class="section-title">자산 535.4조 원 확대와 차입금 71.6% 감축으로 순현금 59.0조 체제를 구축했습니다</h2>
+          </div>
+        </div>
+        <span class="pill pill-sec3">부채비율 25.7% · 유동비율 275.2%</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="folder-card theme-sec3-soft">
+          <div class="folder-tab">ASSET MIX · 총자산 535.4조 원 세부 구성 (클릭·호버 탐색)</div>
+          <div class="folder-body">
+            <div class="donut-wrap">
+              <div class="donut-svg-box">
+                <svg id="assetDonutSvg" viewBox="0 0 220 220" width="220" height="220"></svg>
+                <div class="donut-center">
+                  <span id="donutLbl" class="donut-center-lbl">총자산</span>
+                  <span id="donutVal" class="donut-center-val">535.4조</span>
+                  <span id="donutSub" class="donut-center-sub">유동 50% · 비유동 50%</span>
+                </div>
+              </div>
+              <div id="assetLegend" class="donut-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="folder-card theme-sec3">
+          <div class="folder-tab">STABILITY HIGHLIGHTS · 3대 재무 체력 변화</div>
+          <div class="folder-body">
+            <div class="tier-stack">
+              <div class="tier-card">
+                <div class="tier-circle">1</div>
+                <div>
+                  <h3 class="tier-title">유동자산 267.7조 원 (+163.9%)</h3>
+                  <p class="tier-desc">현금·단기금융상품 70.2조 + 매출채권 146.5조 확보로 전체 자산의 절반이 유동자산</p>
+                </div>
+              </div>
+              <div class="tier-card">
+                <div class="tier-circle">2</div>
+                <div>
+                  <h3 class="tier-title">총차입금 71.3% 감축 → 순현금 59.0조</h3>
+                  <p class="tier-desc">장·단기 차입금(39.1조 → 11.2조)을 대폭 상환해 순차입(-14.1조)에서 순현금 체제로 전환</p>
+                </div>
+              </div>
+              <div class="tier-card">
+                <div class="tier-circle">3</div>
+                <div>
+                  <h3 class="tier-title">이익잉여금 418.9조 · 자기자본비율 79.5%</h3>
+                  <p class="tier-desc">자본총계 425.9조(+67.4%)로 부채비율이 전기말 41.1%에서 25.7%(-15.4%p)로 급개선</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Section 4 (Warm Beige): 현금흐름 · 주주환원 · 체크포인트 -->
+    <section id="sec4" class="section-block" data-rail-theme="sec4">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge badge-sec4">04</div>
+          <div>
+            <p class="section-eyebrow">SECTION 04 · CASH FLOW, CAPEX &amp; SHAREHOLDER RETURN</p>
+            <h2 class="section-title">영업현금 156.5조 원 창출로 미래 투자와 주주환원을 동시 실행했습니다</h2>
+          </div>
+        </div>
+        <span class="pill pill-sec4">잉여현금흐름(FCF) 108.7조 원</span>
+      </div>
+
+      <div class="folder-card theme-sec4-soft" style="margin-bottom:20px;">
+        <div class="folder-tab">CASH FLOW WATERFALL · 2026년 1~9월 현금 유입(+) · 배분(-) (단위: 조 원)</div>
+        <div class="folder-body">
+          <div id="waterfallBox" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="grid-2-eq">
+        <div class="folder-card theme-sec2-soft">
+          <div class="folder-tab">STRENGTHS · 긍정 포인트 3가지</div>
+          <div class="folder-body">
+            <ul class="checkpoint-list">
+              <li><strong>① 반도체(DS) 초고수익 구조</strong>누적 영업이익 246.2조 원(이익률 69.9%), EBITDA 275.3조 원으로 전사 현금창출 견인</li>
+              <li><strong>② 역대급 재무 건전성 달성</strong>부채비율 25.7%, 현금·단기금융 70.2조 원, 차입금 71% 감축으로 위기 대응력 극대화</li>
+              <li><strong>③ 미래 투자 + 주주환원 병행</strong>설비투자 45.7조(+55%) 집행과 동시에 배당 8.7조 + 자사주 25.8조(+9월말 이후 2.47조 추가) 실행</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="folder-card theme-sec4">
+          <div class="folder-tab">WATCHLIST · 일반인·투자자 점검 변수 3가지</div>
+          <div class="folder-body">
+            <ul class="checkpoint-list">
+              <li><strong>① 별도재무제표 기준 유의</strong>해외·국내 종속회사를 합산한 연결 실적이 아닌 삼성전자 본사 단독 실적 기준 공시</li>
+              <li><strong>② DX 부문 수익성 반등 여부</strong>모바일·TV·가전 누적 매출은 107.2조(+12.4%) 늘었으나 별도 기준 영업손실(-8.8조) 추이 점검</li>
+              <li><strong>③ 매출채권 회수 및 법인세 납부</strong>급증한 매출채권(146.5조)의 현금 회수 속도와 당기법인세부채(19.7조) 납부 흐름 확인 필요</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Interactive Financial Metric Explorer -->
+    <section id="explorer" class="section-block" data-rail-theme="explorer">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge">🔎</div>
+          <div>
+            <p class="section-eyebrow">INTERACTIVE EXPLORER · 핵심 재무 수치 검색 및 비교</p>
+            <h2 class="section-title">보고서 속 주요 재무 항목을 카테고리별로 즉시 필터링해 비교하세요</h2>
+          </div>
+        </div>
+        <span id="explorerCount" class="pill">총 18개 핵심 지표</span>
+      </div>
+
+      <div class="folder-card">
+        <div class="folder-tab">DATA TABLE · DART 별도재무제표 주요 항목</div>
+        <div class="folder-body">
+          <div class="explorer-toolbar">
+            <div class="filter-pills" id="explorerFilters">
+              <button type="button" class="filter-btn active" data-cat="all">전체</button>
+              <button type="button" class="filter-btn" data-cat="수익성">수익성</button>
+              <button type="button" class="filter-btn" data-cat="사업부문">사업부문</button>
+              <button type="button" class="filter-btn" data-cat="재무건전성">재무건전성</button>
+              <button type="button" class="filter-btn" data-cat="현금·환원">현금·환원</button>
+            </div>
+            <input type="search" id="explorerSearch" class="search-input" placeholder="항목명 검색 (예: 영업이익, 부채비율, 자사주)..." />
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>분류</th>
+                  <th>재무 항목</th>
+                  <th style="text-align:right;">2026 당기</th>
+                  <th style="text-align:right;">2025 비교기</th>
+                  <th style="text-align:center;">변동 / 증감</th>
+                  <th>핵심 해설</th>
+                </tr>
+              </thead>
+              <tbody id="explorerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Card News 4-Grid Gallery -->
+    <section id="cards" class="section-block" data-rail-theme="cards">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge badge-sec2">🖼</div>
+          <div>
+            <p class="section-eyebrow">SNS CARD NEWS · 1:1 정방형 카드뉴스 4장 세트</p>
+            <h2 class="section-title">SNS 공유용으로 제작한 카드뉴스 4장을 클릭해 크게 보거나 저장하세요</h2>
+          </div>
+        </div>
+        <span class="pill pill-sec2">1080×1080 PNG · 4장</span>
+      </div>
+
+      <div class="cards-gallery">
+        <article class="cn-item">
+          <button type="button" class="cn-img-btn" data-lightbox="assets/카드뉴스_01_표지.png" data-caption="카드뉴스 01 · 표지 (삼성전자 3분기 역대급 실적 요약)">
+            <img src="assets/카드뉴스_01_표지.png" alt="카드뉴스 1장 표지" loading="lazy" />
+          </button>
+          <div class="cn-meta">
+            <span class="cn-title">01. 표지 요약</span>
+            <a href="assets/카드뉴스_01_표지.png" download="카드뉴스_01_표지.png" class="btn-pill btn-pill-sm">저장</a>
+          </div>
+        </article>
+        <article class="cn-item">
+          <button type="button" class="cn-img-btn" data-lightbox="assets/카드뉴스_02_핵심수치.png" data-caption="카드뉴스 02 · 누적 영업이익 237.4조 원 (22.4배 폭증)">
+            <img src="assets/카드뉴스_02_핵심수치.png" alt="카드뉴스 2장 핵심수치" loading="lazy" />
+          </button>
+          <div class="cn-meta">
+            <span class="cn-title">02. 핵심 수치</span>
+            <a href="assets/카드뉴스_02_핵심수치.png" download="카드뉴스_02_핵심수치.png" class="btn-pill btn-pill-sm">저장</a>
+          </div>
+        </article>
+        <article class="cn-item">
+          <button type="button" class="cn-img-btn" data-lightbox="assets/카드뉴스_03_핵심포인트4.png" data-caption="카드뉴스 03 · 4대 핵심 포인트 요약">
+            <img src="assets/카드뉴스_03_핵심포인트4.png" alt="카드뉴스 3장 핵심포인트" loading="lazy" />
+          </button>
+          <div class="cn-meta">
+            <span class="cn-title">03. 4대 핵심요약</span>
+            <a href="assets/카드뉴스_03_핵심포인트4.png" download="카드뉴스_03_핵심포인트4.png" class="btn-pill btn-pill-sm">저장</a>
+          </div>
+        </article>
+        <article class="cn-item">
+          <button type="button" class="cn-img-btn" data-lightbox="assets/카드뉴스_04_체크포인트.png" data-caption="카드뉴스 04 · 투자자·일반인 체크포인트 3가지">
+            <img src="assets/카드뉴스_04_체크포인트.png" alt="카드뉴스 4장 체크포인트" loading="lazy" />
+          </button>
+          <div class="cn-meta">
+            <span class="cn-title">04. 체크포인트</span>
+            <a href="assets/카드뉴스_04_체크포인트.png" download="카드뉴스_04_체크포인트.png" class="btn-pill btn-pill-sm">저장</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Download Archive Center -->
+    <section id="archive" class="section-block" data-rail-theme="archive">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge badge-sec1">↓</div>
+          <div>
+            <p class="section-eyebrow">ARCHIVE &amp; DOWNLOADS · 삼성전자 3분기 자료 일괄 아카이브</p>
+            <h2 class="section-title">요약 PDF를 비롯해 발표자료·엑셀·모션그래픽 원본을 모두 다운로드하세요</h2>
+          </div>
+        </div>
+        <span class="pill pill-sec1">samsung/assets 폴더 통합 제공</span>
+      </div>
+
+      <div class="archive-grid">
+        <div class="folder-card theme-sec1">
+          <div class="folder-tab">RECOMMENDED · 요약 PDF</div>
+          <div class="folder-body">
+            <span class="archive-file-type">PDF · 8쪽 시각화</span>
+            <h3 class="archive-title">삼성전자 3분기 실적 시각화 요약 PDF</h3>
+            <p class="archive-desc">핵심 손익·부문실적·재무상태표·현금흐름 차트를 8페이지로 압축한 인쇄·공유용 요약 보고서</p>
+            <div class="archive-actions">
+              <a href="assets/삼성전자_2026_3분기_실적발표자료.pdf" download="삼성전자_2026_3분기_실적발표자료.pdf" class="btn-pill btn-pill-primary btn-pill-sm">PDF 다운로드</a>
+              <button type="button" class="btn-pill btn-pill-sm" data-open-pdf="assets/삼성전자_2026_3분기_실적발표자료.pdf" data-pdf-title="삼성전자 2026년 3분기 실적 시각화 요약 PDF">바로보기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="folder-card theme-sec2-soft">
+          <div class="folder-tab">SPREADSHEET · 수식 엑셀</div>
+          <div class="folder-body">
+            <span class="archive-file-type">XLSX · 6개 시트</span>
+            <h3 class="archive-title">재무제표 자동 수식 분석표 (.xlsx)</h3>
+            <p class="archive-desc">DART 백만원 원데이터 기반 6개 시트(대시보드·재무상태표·손익·현금·자본·부문) 함수 자동 연동</p>
+            <div class="archive-actions">
+              <a href="assets/삼성전자_2026_3분기_재무제표_분석.xlsx" download="삼성전자_2026_3분기_재무제표_분석.xlsx" class="btn-pill btn-pill-primary btn-pill-sm">엑셀 다운로드</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="folder-card theme-sec3-soft">
+          <div class="folder-tab">VIDEO &amp; DECK · 발표 자료</div>
+          <div class="folder-body">
+            <span class="archive-file-type">MP4 · PPTX · 원문 PDF</span>
+            <h3 class="archive-title">모션그래픽 · PPTX · DART 원문</h3>
+            <p class="archive-desc">14.7MB 1.25배속 모션그래픽 영상, 편집 가능 9장 파워포인트, DART 81쪽 검토보고서 원문</p>
+            <div class="archive-actions">
+              <a href="assets/삼성전자_2026_3분기_실적발표_모션그래픽.mp4" download="삼성전자_2026_3분기_실적발표_모션그래픽.mp4" class="btn-pill btn-pill-sm">MP4</a>
+              <a href="assets/삼성전자_2026_3분기_실적발표자료.pptx" download="삼성전자_2026_3분기_실적발표자료.pptx" class="btn-pill btn-pill-sm">PPTX</a>
+              <a href="assets/삼성전자_분기검토보고서_원본_20261116.pdf" download="삼성전자_분기검토보고서_원본_20261116.pdf" class="btn-pill btn-pill-sm">원문 PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>도담인재창의교육원 · 박옥심 강사 | 지역 재직자 AI 강사 역량강화 과정 실전 웹 브리핑</span>
+      <span>출처: 전자공시시스템 DART [삼성전자]분기검토보고서 (2026. 11. 16. · 별도재무제표 기준)</span>
+    </footer>
+  </main>
+
+  <!-- PDF Preview Modal -->
+  <div id="pdfModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="pdfModalTitle" class="modal-title">요약 PDF 바로보기</h3>
+        <div style="display:flex;gap:8px;">
+          <a id="pdfModalDownload" href="assets/삼성전자_2026_3분기_실적발표자료.pdf" download class="btn-pill btn-pill-primary btn-pill-sm">다운로드</a>
+          <button type="button" id="closePdfModal" class="btn-pill btn-pill-sm">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfIframe" title="PDF 미리보기"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card News Lightbox Modal -->
+  <div id="imgModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+    <div class="modal-dialog lightbox">
+      <div class="modal-head">
+        <h3 id="imgModalTitle" class="modal-title">카드뉴스 미리보기</h3>
+        <div style="display:flex;gap:8px;">
+          <a id="imgModalDownload" href="#" download class="btn-pill btn-pill-primary btn-pill-sm">이미지 저장</a>
+          <button type="button" id="closeImgModal" class="btn-pill btn-pill-sm">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:16px;">
+        <img id="lightboxImg" src="" alt="카드뉴스 확대 이미지" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
