@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년도 부산시 본예산안 — 인터랙티브 요약 브리핑</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Signature Left Binder Index Rail -->
+  <aside class="binder-rail" aria-label="섹션 바인더 인덱스">
+    <div class="rail-brand">
+      <div class="rail-accent-cap"></div>
+      <span class="rail-vertical-label">BUSAN · 2027</span>
+    </div>
+
+    <nav class="rail-nav">
+      <a href="#cover" class="rail-btn active" data-target="cover">표지<span class="rail-tooltip">표지 · 핵심 요약</span></a>
+      <a href="#agenda" class="rail-btn" data-target="agenda">목차<span class="rail-tooltip">4대 분야 목차</span></a>
+      <a href="#motion" class="rail-btn" data-target="motion">영상<span class="rail-tooltip">모션그래픽 영상</span></a>
+      <a href="#pillar-1" class="rail-btn" data-target="pillar-1" data-theme="sec1">1<span class="rail-tooltip">1. 세계를 연결하는 해양수도</span></a>
+      <a href="#pillar-2" class="rail-btn" data-target="pillar-2" data-theme="sec2">2<span class="rail-tooltip">2. 미래를 열어가는 혁신경제</span></a>
+      <a href="#pillar-3" class="rail-btn" data-target="pillar-3" data-theme="sec3">3<span class="rail-tooltip">3. 어디나 살기좋은 균형성장</span></a>
+      <a href="#pillar-4" class="rail-btn" data-target="pillar-4" data-theme="sec4">4<span class="rail-tooltip">4. 모두가 건강한 시민행복</span></a>
+      <a href="#explorer" class="rail-btn" data-target="explorer">탐색<span class="rail-tooltip">핵심사업 검색·필터</span></a>
+      <a href="#fiscal" class="rail-btn" data-target="fiscal">재원<span class="rail-tooltip">총괄 규모 · 재원 구성</span></a>
+      <a href="#archive" class="rail-btn" data-target="archive">PDF<span class="rail-tooltip">요약 PDF 다운로드</span></a>
+    </nav>
+
+    <a href="assets/보도자료_요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="rail-download-btn" title="보도자료 요약 PDF 다운로드" aria-label="보도자료 요약 PDF 다운로드">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div id="readingProgressFill" class="reading-progress-fill"></div>
+  </div>
+
+  <!-- Main Canvas -->
+  <main class="main-canvas">
+
+    <!-- Pattern A: Layered Binder Cover -->
+    <section id="cover" class="cover-section" data-rail-theme="cover">
+      <div class="cover-frame">
+        <div class="cover-spine" aria-hidden="true">
+          <div class="spine-layer-outer">
+            <div class="spine-accent-top"><span>Press Brief</span></div>
+            <div class="spine-beige-bottom"></div>
+          </div>
+          <div class="spine-layer-inner">
+            <div class="spine-sky-top"></div>
+            <div class="spine-cream-bottom"></div>
+          </div>
+        </div>
+
+        <div class="cover-content">
+          <div class="cover-topbar">
+            <span class="cover-doc-tag">보도자료 요약 · 2027년도 본예산안</span>
+            <span class="cover-wordmark">BUSAN METROPOLITAN CITY</span>
+          </div>
+
+          <div class="cover-hero">
+            <h1 class="cover-title-bold">미래 대전환의 중심, 해양수도 부산</h1>
+            <p class="cover-title-light">2027년 예산안 <strong>19조 3,513억 원</strong> 편성</p>
+            <p class="cover-subtitle">
+              2026년 당초예산(17조 9,311억 원) 대비 1조 4,202억 원(+7.9%) 증가한 규모로,
+              안정적 재정운용 기조 아래 4대 중점분야에 총 12조 8,180억 원을 전략 투자합니다.
+            </p>
+
+            <div class="cover-actions">
+              <a href="assets/보도자료_요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn-pill btn-pill-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                보도자료 요약 PDF 다운로드
+              </a>
+              <a href="#motion" id="heroPlayVideoBtn" class="btn-pill btn-pill-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                모션그래픽 영상 재생
+              </a>
+              <button type="button" class="btn-pill" data-open-pdf>
+                요약 PDF 바로보기
+              </button>
+            </div>
+          </div>
+
+          <div class="cover-meta">
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">DATE.</span>
+                <span>2026. 11. 9.(월) 수시 배포 (배포 즉시 보도)</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">SUBMIT.</span>
+                <span>2026. 11. 11. 부산시의회 제출 예정</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">CONTACT.</span>
+                <span>부산시 예산담당관 예산총괄팀 ☎ 051-888-2050</span>
+              </div>
+            </div>
+
+            <blockquote class="mayor-quote">
+              “2027년 예산안은 해양수도 부산의 미래 대전환을 본격화하는 첫걸음으로,
+              시민들이 시정의 변화와 성과를 체감할 수 있도록 역점사업을 충실히 담았습니다.”
+              <cite>— 전재수 부산광역시장</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Pattern B: KPI Strip + 4-Column Folder AGENDA -->
+    <section id="agenda" class="section-block" data-rail-theme="agenda">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge">00</div>
+          <div>
+            <p class="section-eyebrow">AGENDA · 2027년도 본예산안 한눈에 보기</p>
+            <h2 class="section-title">4대 중점분야에 총 12조 8,180억 원을 집중 편성했습니다</h2>
+          </div>
+        </div>
+        <div class="section-stat-pills">
+          <span class="pill pill-neutral">안정적 재정운용 · 관리채무비율 적정 유지</span>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">2027년 본예산 총 규모</span>
+          <span class="kpi-value">19조 3,513억 원</span>
+          <span class="kpi-delta">전년 17조 9,311억 원 대비 +7.9%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">전년 대비 순증액</span>
+          <span class="kpi-value">+1조 4,202억 원</span>
+          <span class="kpi-delta">일반회계 +11,230억 · 특별회계 +2,972억</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">4대 중점분야 합계</span>
+          <span class="kpi-value">12조 8,180억 원</span>
+          <span class="kpi-delta">전체 예산안의 66.2% 집중 배분</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">최고 증가율 분야</span>
+          <span class="kpi-value">해양수도 +30.7%</span>
+          <span class="kpi-delta">혁신경제 +24.9% · 균형성장 +12.8%</span>
+        </div>
+      </div>
+
+      <div id="agendaGrid" class="agenda-grid"></div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Motion Graphic MP4 Video Showcase -->
+    <section id="motion" class="section-block" data-rail-theme="motion">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge" style="background:var(--sec1-fill);border-color:var(--sec1-accent);">▶</div>
+          <div>
+            <p class="section-eyebrow">MOTION GRAPHIC · 영상으로 보는 2027 부산시 예산안</p>
+            <h2 class="section-title">핵심 투자 방향과 시민 체감 정책을 모션그래픽으로 확인하세요</h2>
+          </div>
+        </div>
+        <div class="section-stat-pills">
+          <span class="pill pill-sec1">MP4 · 고화질 브리핑</span>
+        </div>
+      </div>
+
+      <div id="videoLayout" class="video-layout">
+        <div class="folder-card theme-white">
+          <div class="folder-tab">VIDEO PLAYER · 11-9 보도자료 모션그래픽</div>
+          <div class="folder-body">
+            <div class="video-wrapper">
+              <video id="budgetVideo" controls playsinline preload="metadata">
+                <source src="assets/보도자료_모션그래픽.mp4" type="video/mp4" />
+                브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="video-controls-bar">
+              <div class="video-ctrl-group">
+                <button type="button" id="btnVideoPlay" class="btn-pill btn-pill-primary btn-pill-sm">▶ 재생</button>
+                <button type="button" id="btnVideoMute" class="btn-pill btn-pill-sm">🔊 음소거</button>
+                <button type="button" id="btnVideoTheater" class="btn-pill btn-pill-sm">⛶ 크게 보기</button>
+                <span id="videoTimeDisplay" style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-left:4px;">00:00 / 00:00</span>
+              </div>
+              <div class="video-ctrl-group" aria-label="재생 속도">
+                <span style="font-size:12px;font-weight:600;color:var(--text-muted);">속도</span>
+                <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+                <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="folder-card theme-white video-side-card">
+          <div class="folder-tab">BRIEFING CHAPTERS</div>
+          <div class="folder-body">
+            <div>
+              <h3 style="margin:0 0 6px 0;font-size:16px;font-weight:800;">영상 구간 바로 이동</h3>
+              <p style="margin:0 0 14px 0;font-size:13px;color:var(--text-muted);">
+                항목을 클릭하면 해당 구간으로 이동해 바로 재생됩니다.
+              </p>
+              <ul class="video-highlights">
+                <li class="video-highlight-item" data-ratio="0">
+                  <span class="vh-dot" style="background:var(--sec1-fill);">01</span>
+                  <div>
+                    <p class="vh-title">총예산 19조 3,513억 원 개괄</p>
+                    <p class="vh-desc">전년 대비 +7.9% 편성 기조 및 재정 방향</p>
+                  </div>
+                </li>
+                <li class="video-highlight-item" data-ratio="0.22">
+                  <span class="vh-dot" style="background:var(--sec1-fill);">02</span>
+                  <div>
+                    <p class="vh-title">해양수도 · 해양 AI 대전환 (+30.7%)</p>
+                    <p class="vh-desc">북극항로, K-해양 AI벨트, 관광·생활체육</p>
+                  </div>
+                </li>
+                <li class="video-highlight-item" data-ratio="0.48">
+                  <span class="vh-dot" style="background:var(--sec2-fill);">03</span>
+                  <div>
+                    <p class="vh-title">혁신경제 · 민생 · 청년 (+24.9%)</p>
+                    <p class="vh-desc">지역사랑상품권 1.5조, 정책자금, 청년 월세플러스</p>
+                  </div>
+                </li>
+                <li class="video-highlight-item" data-ratio="0.72">
+                  <span class="vh-dot" style="background:var(--sec4-fill);">04</span>
+                  <div>
+                    <p class="vh-title">균형성장 · 시민행복 안전망</p>
+                    <p class="vh-desc">부산형 통합패스, 아이맞이지원금, 어린이병원</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border-subtle);">
+              <a href="assets/보도자료_요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn-pill btn-pill-primary btn-pill-sm" style="flex:1;">
+                요약 PDF 다운로드
+              </a>
+              <a href="assets/보도자료_모션그래픽.mp4" download="11-9(월)_보도자료_모션그래픽.mp4" class="btn-pill btn-pill-sm">
+                MP4 저장
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- 4 Pillar Binder Sections (1 ~ 4) -->
+    <div id="pillarsContainer"></div>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Interactive Policy Explorer -->
+    <section id="explorer" class="section-block" data-rail-theme="neutral">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge">🔎</div>
+          <div>
+            <p class="section-eyebrow">INTERACTIVE EXPLORER · 관심 분야별 빠른 검색</p>
+            <h2 class="section-title">보도자료 핵심사업을 분야·신규 여부·키워드로 탐색하세요</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="folder-card theme-white">
+        <div class="folder-tab">POLICY FILTER &amp; SEARCH</div>
+        <div class="folder-body">
+          <div class="explorer-toolbar">
+            <div class="filter-pills" role="group" aria-label="분야 필터">
+              <button type="button" class="filter-btn active" data-filter="all">전체 보기</button>
+              <button type="button" class="filter-btn" data-filter="1">1. 해양수도</button>
+              <button type="button" class="filter-btn" data-filter="2">2. 혁신경제</button>
+              <button type="button" class="filter-btn" data-filter="3">3. 균형성장</button>
+              <button type="button" class="filter-btn" data-filter="4">4. 시민행복</button>
+            </div>
+
+            <div class="search-controls">
+              <label class="toggle-new-label">
+                <input type="checkbox" id="onlyNewToggle" />
+                신규 사업만 보기
+              </label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="policySearch" class="search-input" placeholder="키워드 검색 (AI, 청년, 어린이, 교통)" />
+              </div>
+            </div>
+          </div>
+
+          <div class="explorer-meta">
+            <span id="explorerCount"></span>
+            <span>보도자료 요약 PDF 수록 핵심사업 기준</span>
+          </div>
+
+          <div id="explorerGrid" class="explorer-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- Pattern D: Fiscal Matrix + Interactive Donut & Bar Chart -->
+    <section id="fiscal" class="section-block" data-rail-theme="neutral">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge">📊</div>
+          <div>
+            <p class="section-eyebrow">FISCAL OVERVIEW · 2027년도 부산시 예산안 총괄 및 재원 구성</p>
+            <h2 class="section-title">총 19조 3,513억 원의 회계별·재원별 구조를 인터랙티브하게 확인하세요</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-tabs" role="tablist">
+        <button type="button" class="filter-btn active" data-fiscal-mode="revenue">재원별 구성 (6대 재원)</button>
+        <button type="button" class="filter-btn" data-fiscal-mode="account">회계별 총괄 (일반·특별회계)</button>
+      </div>
+
+      <div class="fiscal-grid">
+        <div class="folder-card theme-white">
+          <div id="fiscalTabLabel" class="folder-tab">재원별 규모 (총 19조 3,513억 원)</div>
+          <div class="folder-body">
+            <div class="fiscal-table-wrap">
+              <table class="fiscal-table">
+                <thead>
+                  <tr>
+                    <th>구분 / 세부 항목</th>
+                    <th>2027년도(안)</th>
+                    <th>2026년도 당초</th>
+                    <th>증감액</th>
+                    <th>증감률</th>
+                  </tr>
+                </thead>
+                <tbody id="fiscalTableBody"></tbody>
+              </table>
+            </div>
+            <p id="fiscalFootnote" class="table-footnote"></p>
+          </div>
+        </div>
+
+        <div class="folder-card theme-white">
+          <div class="folder-tab">INTERACTIVE DONUT · 항목 클릭/호버</div>
+          <div class="folder-body donut-panel">
+            <div class="donut-svg-wrap">
+              <svg id="donutSvg" class="donut-svg" viewBox="0 0 250 250" aria-label="예산 구성비 도넛 차트"></svg>
+              <div class="donut-center">
+                <span id="donutCenterLabel" class="donut-center-label">총 재원</span>
+                <span id="donutCenterValue" class="donut-center-value">193,513억</span>
+                <span id="donutCenterSub" class="donut-center-sub">전년 대비 +7.9%</span>
+              </div>
+            </div>
+            <div id="donutLegend" class="donut-legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Pillar Comparison Bar Chart -->
+      <div class="folder-card theme-white bar-compare-card">
+        <div class="folder-tab">4대 중점분야 비교 차트</div>
+        <div class="folder-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+            <h3 style="margin:0;font-size:16px;font-weight:800;">4대 중점투자 분야별 증가율 · 규모 비교</h3>
+            <div class="filter-pills">
+              <button type="button" class="filter-btn active" data-bar-metric="growth">전년 대비 증감률(%)</button>
+              <button type="button" class="filter-btn" data-bar-metric="budget">예산 규모(억 원)</button>
+            </div>
+          </div>
+          <div id="barCompareList" class="bar-compare-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><hr /></div>
+
+    <!-- PDF Download & Archive Section -->
+    <section id="archive" class="section-block" data-rail-theme="cover">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-index-badge">📄</div>
+          <div>
+            <p class="section-eyebrow">ARCHIVE &amp; DOWNLOAD · 공식 보도자료 요약 및 문의처</p>
+            <h2 class="section-title">보도자료 요약 PDF를 바로 다운로드하거나 페이지 내에서 열람하세요</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-grid">
+        <div class="folder-card theme-sec1">
+          <div class="folder-tab">PDF DOCUMENT · 4 PAGES</div>
+          <div class="folder-body">
+            <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:800;">11-9(월) 부산시 2027년 예산안 보도자료 요약</h3>
+            <p style="margin:0;font-size:14px;color:var(--text-secondary);">
+              4대 중점분야별 세부 편성 내역과 [참고] 2027년도 부산시 예산안 전체 규모 및 재원 구성표가 모두 수록된 4쪽 요약 PDF 문서입니다.
+            </p>
+            <div class="download-box-actions">
+              <a href="assets/보도자료_요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn-pill btn-pill-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                요약 PDF 다운로드 (207 KB)
+              </a>
+              <button type="button" class="btn-pill" data-open-pdf>
+                문서 미리보기 열기
+              </button>
+              <a href="assets/보도자료_요약.pdf" target="_blank" rel="noopener" class="btn-pill">
+                새 탭에서 열기 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="folder-card theme-white">
+          <div class="folder-tab">PRESS CONTACT</div>
+          <div class="folder-body">
+            <h3 style="margin:0 0 6px 0;font-size:17px;font-weight:800;">부산광역시 예산담당관 예산총괄팀</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">
+              배포일자: 2026. 11. 9.(월) 수시 · 2026. 11. 11. 부산시의회 제출 예정
+            </p>
+            <div class="contact-grid">
+              <div class="contact-pill-card">
+                <div class="contact-role">과장</div>
+                <div class="contact-name">이창수</div>
+                <div class="contact-tel">051-888-2050</div>
+              </div>
+              <div class="contact-pill-card">
+                <div class="contact-role">팀장</div>
+                <div class="contact-name">김성룡</div>
+                <div class="contact-tel">051-888-2053</div>
+              </div>
+              <div class="contact-pill-card">
+                <div class="contact-role">담당자</div>
+                <div class="contact-name">고희관</div>
+                <div class="contact-tel">051-888-2052</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>부산광역시 2027년도 본예산안 보도자료 요약 인터랙티브 웹페이지</span>
+      <span>출처: 2026. 11. 9.(월) 부산광역시 보도자료 요약 PDF · 모션그래픽 MP4</span>
+    </footer>
+  </main>
+
+  <!-- Inline PDF Preview Modal -->
+  <div id="pdfModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="pdfModalTitle" class="modal-title">11-9(월) 보도자료 요약.pdf</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="assets/보도자료_요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn-pill btn-pill-primary btn-pill-sm">다운로드</a>
+          <button type="button" id="closePdfModal" class="btn-pill btn-pill-sm">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfPreviewFrame" title="보도자료 요약 PDF 미리보기"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
