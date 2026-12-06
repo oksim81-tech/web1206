@@ -1,0 +1,2760 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>삼성전자 2026년 3분기 재무 대시보드 — 요약·자산·부채·자본금 분석</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #FAFBF6;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F5F4EE;
+      --bg-cream: #EAE5DF;
+      --text-primary: #272823;
+      --text-secondary: #5A5B55;
+      --text-muted: #7C7D76;
+      --border-hairline: #D4D5D0;
+      --border-soft: #E6E6E0;
+
+      /* DESIGN.md 4 Section Pastel Themes */
+      --sec1-fill: #CCDEF6;
+      --sec1-rail: #DEEBF4;
+      --sec1-accent: #3B6A9C;
+      --sec1-mid: #7FA2C7;
+
+      --sec2-fill: #D0DEC4;
+      --sec2-rail: #EDF2EB;
+      --sec2-accent: #45724E;
+      --sec2-mid: #89A98A;
+
+      --sec3-fill: #E7E1D5;
+      --sec3-rail: #F1ECE3;
+      --sec3-accent: #8A6A46;
+      --sec3-mid: #B89D7A;
+
+      --sec4-fill: #EDEDE1;
+      --sec4-rail: #E3E1D5;
+      --sec4-accent: #6A6652;
+      --sec4-mid: #A39F88;
+
+      --rose-fill: #F5DDD9;
+      --rose-accent: #B84A43;
+
+      --rail-w: 68px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-left: var(--rail-w);
+    }
+
+    /* ===== Signature Left Binder Index Rail (DESIGN.md) ===== */
+    .binder-rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--rail-w);
+      background: var(--bg-cream);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0 18px;
+      z-index: 90;
+    }
+    .rail-brand {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rail-cap {
+      width: 100%;
+      height: 52px;
+      background: #90A1B5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    .rail-vlabel {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      padding: 4px 0;
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      padding: 0 8px;
+    }
+    .rail-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .rail-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+    .rail-btn.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+    }
+    .rail-btn[data-theme="sec1"].active { background: var(--sec1-accent); }
+    .rail-btn[data-theme="sec2"].active { background: var(--sec2-accent); }
+    .rail-btn[data-theme="sec3"].active { background: var(--sec3-accent); }
+    .rail-btn[data-theme="sec4"].active { background: var(--sec4-accent); }
+    .rail-tip {
+      position: absolute;
+      left: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%) translateX(-4px);
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.15s ease;
+      z-index: 120;
+    }
+    .rail-btn:hover .rail-tip { opacity: 1; transform: translateY(-50%) translateX(0); }
+    .rail-home {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .rail-home:hover { background: var(--sec1-fill); border-color: var(--sec1-accent); }
+
+    /* ===== Main Shell ===== */
+    .shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 22px 28px 64px;
+    }
+
+    /* ===== Top Header & Folder Cover Bar ===== */
+    .hero-folder {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .hero-top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      background: var(--sec1-rail);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .hero-tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .pill-tag.blue { background: var(--sec1-fill); border-color: #B4CBE8; color: #24466B; }
+    .pill-tag.green { background: var(--sec2-fill); border-color: #B2C7A2; color: #2D4D33; }
+    .pill-tag.taupe { background: var(--sec3-fill); border-color: #D2C8B7; color: #59442B; }
+
+    .top-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--bg-soft); border-color: #AEB0A9; }
+    .btn-dark { background: var(--text-primary); color: #FFFFFF; border-color: var(--text-primary); }
+    .btn-dark:hover { background: #3E4039; }
+    .btn-blue { background: var(--sec1-fill); border-color: #ABC4E6; color: #1E3E61; }
+    .btn-blue:hover { background: #BDD4F3; }
+    .btn-green { background: var(--sec2-fill); border-color: #B2C7A2; color: #27472E; }
+    .btn-green:hover { background: #C2D4B3; }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      padding: 22px 24px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--sec1-accent);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin-bottom: 6px;
+    }
+    .hero-title span { font-weight: 400; color: var(--text-secondary); }
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* ===== Excel Dropzone ===== */
+    .upload-box {
+      border: 1.5px dashed #A5B4C7;
+      background: #F6F9FD;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+    .upload-box.dragover {
+      border-color: var(--sec1-accent);
+      background: var(--sec1-fill);
+    }
+    .upload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .upload-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .upload-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .upload-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sec2-accent);
+      background: var(--sec2-rail);
+      border: 1px solid #C2D4B3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    /* ===== Control Bar (View Tabs + Unit Switch) ===== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+    }
+    .control-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .unit-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ===== Section Header (DESIGN.md 2-line Insight Header) ===== */
+    .zone-section { margin-bottom: 30px; }
+    .zone-section.hidden { display: none; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .section-badge.sec1 { background: var(--sec1-fill); color: #204266; }
+    .section-badge.sec2 { background: var(--sec2-fill); color: #26482D; }
+    .section-badge.sec3 { background: var(--sec3-fill); color: #5A4329; }
+    .section-badge.sec4 { background: var(--sec4-fill); color: #4A4738; }
+
+    .section-kicker { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+    .section-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
+
+    /* ===== Executive KPI Grid (8 cards) ===== */
+    .exec-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-folder {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow: hidden;
+    }
+    .kpi-folder::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--sec1-mid);
+    }
+    .kpi-folder.t-blue::before { background: var(--sec1-accent); }
+    .kpi-folder.t-green::before { background: var(--sec2-accent); }
+    .kpi-folder.t-taupe::before { background: var(--sec3-accent); }
+    .kpi-folder.t-beige::before { background: var(--sec4-accent); }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .kpi-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sec2-rail);
+      color: var(--sec2-accent);
+      white-space: nowrap;
+    }
+    .kpi-chip.neg { background: var(--rose-fill); color: var(--rose-accent); }
+    .kpi-chip.blue { background: var(--sec1-rail); color: var(--sec1-accent); }
+    .kpi-chip.taupe { background: var(--sec3-rail); color: var(--sec3-accent); }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ===== Folder-Tab Chart Card ===== */
+    .chart-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .chart-grid-12 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .chart-grid-21 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .folder-card {
+      position: relative;
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .folder-tab {
+      position: absolute;
+      top: -23px;
+      left: -1px;
+      height: 23px;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid var(--border-hairline);
+      border-bottom: none;
+      border-radius: 9px 9px 0 0;
+      background: var(--sec1-fill);
+      color: #204266;
+    }
+    .folder-tab.sec2 { background: var(--sec2-fill); color: #26482D; }
+    .folder-tab.sec3 { background: var(--sec3-fill); color: #5A4329; }
+    .folder-tab.sec4 { background: var(--sec4-fill); color: #4A4738; }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; }
+    .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .mini-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mini-btn.active { background: var(--text-primary); color: #FFFFFF; }
+
+    .chart-box { position: relative; width: 100%; height: 270px; }
+    .chart-box.tall { height: 300px; }
+    .chart-box.short { height: 235px; }
+    .chart-note {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      border-left: 3px solid var(--sec1-mid);
+    }
+
+    /* ===== Health Gauge Strip inside Chart A6 ===== */
+    .gauge-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .gauge-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .gauge-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .gauge-top strong { color: var(--text-primary); font-size: 13px; }
+    .gauge-track {
+      height: 7px;
+      background: #E2E3DC;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .gauge-fill { height: 100%; border-radius: 999px; }
+
+    /* ===== Summary Dashboard Excel Mirror Table ===== */
+    .summary-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sum-tab {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sum-tab.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table th {
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+    table.data-table th.num, table.data-table td.num { text-align: right; }
+    table.data-table th.sortable { cursor: pointer; user-select: none; }
+    table.data-table th.sortable:hover { background: var(--sec1-rail); color: var(--text-primary); }
+    table.data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr:hover { background: #F7F9FC; }
+    table.data-table tbody tr.clickable { cursor: pointer; }
+    table.data-table tfoot td {
+      background: var(--sec4-fill);
+      font-weight: 800;
+      border-top: 1.5px solid var(--border-hairline);
+      padding: 10px 11px;
+    }
+    .block-row td {
+      background: var(--sec1-rail) !important;
+      color: #204266 !important;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .pos { color: #2F6E42; font-weight: 700; }
+    .neg { color: #B84A43; font-weight: 700; }
+    .zero { color: var(--text-muted); font-weight: 600; }
+
+    /* ===== Zone B: Balance Sheet Filter Console ===== */
+    .filter-console {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .major-pills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .major-pill {
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .major-pill:hover { border-color: #9FA59E; background: #FFFFFF; }
+    .major-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .major-pill-name { font-size: 13.5px; font-weight: 800; color: var(--text-primary); }
+    .major-pill-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(39,40,35,0.08);
+      color: var(--text-secondary);
+    }
+    .major-pill-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .major-pill-sub { font-size: 11px; color: var(--text-muted); }
+
+    .major-pill.active[data-major="ALL"] { background: var(--text-primary); border-color: var(--text-primary); }
+    .major-pill.active[data-major="ALL"] * { color: #FFFFFF !important; }
+    .major-pill.active[data-major="ALL"] .major-pill-cnt { background: rgba(255,255,255,0.2); }
+
+    .major-pill.active[data-major="자산"] { background: var(--sec1-fill); border-color: var(--sec1-accent); }
+    .major-pill.active[data-major="자산"] .major-pill-name,
+    .major-pill.active[data-major="자산"] .major-pill-val { color: #1A3C60; }
+
+    .major-pill.active[data-major="부채"] { background: var(--sec3-fill); border-color: var(--sec3-accent); }
+    .major-pill.active[data-major="부채"] .major-pill-name,
+    .major-pill.active[data-major="부채"] .major-pill-val { color: #5D4326; }
+
+    .major-pill.active[data-major="자본"] { background: var(--sec2-fill); border-color: var(--sec2-accent); }
+    .major-pill.active[data-major="자본"] .major-pill-name,
+    .major-pill.active[data-major="자본"] .major-pill-val { color: #24482B; }
+
+    .major-pill.active[data-major="자본금"] { background: var(--sec4-fill); border-color: var(--sec4-accent); box-shadow: inset 0 0 0 1px var(--sec4-accent); }
+    .major-pill.active[data-major="자본금"] .major-pill-name,
+    .major-pill.active[data-major="자본금"] .major-pill-val { color: #3D3A29; }
+
+    .sub-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.5fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+    .field select, .field input {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 0 10px;
+      outline: none;
+    }
+    .field select:focus, .field input:focus { border-color: var(--sec1-accent); background: #FFFFFF; }
+
+    .filter-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-hairline);
+      font-size: 12.5px;
+    }
+    .active-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .f-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--sec1-rail);
+      color: #204266;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* ===== BS 6 KPI Grid ===== */
+    .bs-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .bs-kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bs-kpi-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .bs-kpi-val { font-size: 19px; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .bs-kpi-sub { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ===== 3-Col Interactive Balance Sheet Matrix ===== */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .matrix-col {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: opacity 0.18s ease;
+    }
+    .matrix-col.dimmed { opacity: 0.38; }
+    .matrix-head {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .matrix-head.asset { background: var(--sec1-fill); color: #1E4066; }
+    .matrix-head.liab { background: var(--sec3-fill); color: #5C4326; }
+    .matrix-head.equity { background: var(--sec2-fill); color: #24482B; }
+    .matrix-head h4 { font-size: 14px; font-weight: 800; }
+    .matrix-head span { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .matrix-list {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .m-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: var(--bg-canvas);
+    }
+    .m-item:hover { border-color: var(--sec1-accent); background: #FFFFFF; }
+    .m-item.highlight { border-color: var(--sec4-accent); background: var(--sec4-fill); }
+    .m-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .m-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .m-bar-track {
+      height: 5px;
+      background: #E4E5DE;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .m-bar-fill { height: 100%; border-radius: 999px; }
+    .m-item-bot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* ===== Badges ===== */
+    .cat-badge {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cat-자산 { background: var(--sec1-fill); color: #1E4066; }
+    .cat-부채 { background: var(--sec3-fill); color: #5C4326; }
+    .cat-자본 { background: var(--sec2-fill); color: #24482B; }
+    .cat-자본금 { background: var(--sec4-fill); color: #4A4632; border: 1px solid #C8C4B0; }
+
+    /* ===== Detail Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(39, 40, 35, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      background: var(--sec1-rail);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .modal-stat {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .modal-stat-k { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .modal-stat-v { font-size: 18px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* ===== Footer ===== */
+    .dash-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1200px) {
+      .exec-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bs-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .major-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sub-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chart-grid-2, .chart-grid-12, .chart-grid-21, .matrix-grid, .hero-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      body { padding-left: 0; }
+      .binder-rail { display: none; }
+      .shell { padding: 14px 14px 48px; }
+      .major-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bs-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Signature Left Binder Index Rail -->
+  <aside class="binder-rail" aria-label="대시보드 바인더 인덱스">
+    <div class="rail-brand">
+      <div class="rail-cap">Q3</div>
+      <span class="rail-vlabel">SAMSUNG · DASHBOARD</span>
+    </div>
+    <nav class="rail-nav">
+      <a href="#top" class="rail-btn active" data-theme="sec1">개요<span class="rail-tip">전사 요약 대시보드</span></a>
+      <a href="#zone-exec-charts" class="rail-btn" data-theme="sec1">손익<span class="rail-tip">① 수익성 · 현금흐름 · 부문 차트</span></a>
+      <a href="#zone-exec-table" class="rail-btn" data-theme="sec2">요약표<span class="rail-tip">요약_대시보드 시트 전체 표</span></a>
+      <a href="#zone-bs-filter" class="rail-btn" data-theme="sec3">필터<span class="rail-tip">② 자산·부채·자본금 실시간 필터</span></a>
+      <a href="#zone-bs-charts" class="rail-btn" data-theme="sec3">차트<span class="rail-tip">재무상태표 6대 시각화 차트</span></a>
+      <a href="#zone-bs-matrix" class="rail-btn" data-theme="sec4">구조<span class="rail-tip">자산·부채·자본 3단 계층 매트릭스</span></a>
+      <a href="#zone-bs-table" class="rail-btn" data-theme="sec4">계정표<span class="rail-tip">재무상태표 세부 계정 탐색</span></a>
+    </nav>
+    <a href="index.html" class="rail-home" title="삼성전자 인터랙티브 브리핑(index.html)으로 이동">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+    </a>
+  </aside>
+
+  <main id="top" class="shell">
+    <!-- Hero Folder Header + Multi-Sheet Excel Upload -->
+    <section class="hero-folder">
+      <div class="hero-top-strip">
+        <div class="hero-tag-group">
+          <span class="pill-tag blue">요약_대시보드 + 재무상태표 + 사업부문별_실적 통합</span>
+          <span class="pill-tag green">시각화 13종 · 실시간 필터링</span>
+          <span class="pill-tag taupe">DART 제58기 3분기 (2026.09.30 별도)</span>
+        </div>
+        <div class="top-nav-links">
+          <a href="index.html" class="btn">← 브리핑 홈(index.html)</a>
+          <a href="assets/삼성전자_2026_3분기_재무제표_분석.xlsx" download="삼성전자_2026_3분기_재무제표_분석.xlsx" class="btn btn-green">원본 엑셀(.xlsx) 다운로드</a>
+          <button type="button" id="exportCsvBtn" class="btn btn-blue">필터 결과 CSV 내보내기</button>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <p class="hero-eyebrow">SAMSUNG ELECTRONICS · INTERACTIVE FINANCIAL DASHBOARD</p>
+          <h1 class="hero-title">삼성전자 2026년 3분기 <span>통합 재무 분석 대시보드</span></h1>
+          <p class="hero-desc">
+            엑셀 <strong>요약_대시보드</strong> 시트의 수익성·재무건전성·현금흐름·DS/DX 부문실적과
+            <strong>재무상태표</strong> 시트의 <strong>자산 · 부채 · 자본 · 자본금</strong> 34개 세부 계정을
+            한 화면에서 실시간 필터링하고 13종의 시각화로 입체 분석합니다.
+          </p>
+        </div>
+
+        <div id="dropZone" class="upload-box">
+          <div class="upload-row">
+            <div class="upload-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B6A9C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              엑셀 파일 업로드 (.xlsx / .xls / .csv)
+            </div>
+            <div style="display:flex;gap:6px;">
+              <label for="fileInput" class="btn btn-dark" style="padding:5px 11px;font-size:11.5px;">파일 선택</label>
+              <button type="button" id="resetDefaultBtn" class="btn" style="padding:5px 10px;font-size:11.5px;">기본 데이터</button>
+              <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" style="display:none;" />
+            </div>
+          </div>
+          <p class="upload-meta">
+            <code>삼성전자_2026_3분기_재무제표_분석.xlsx</code>를 드래그하면 <strong>요약_대시보드 · 재무상태표 · 사업부문별_실적</strong> 시트를 자동 인식하여 모든 차트와 표를 즉시 갱신합니다.
+          </p>
+          <div id="dataStatus" class="upload-status">● 기본 내장 데이터 활성 · 요약_대시보드(25지표) + 재무상태표(34계정)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky View & Unit Switcher -->
+    <div class="control-bar">
+      <div class="segmented" role="tablist" aria-label="대시보드 뷰 전환">
+        <button type="button" class="seg-btn active" data-view="all">전체 통합 보기 (13종 시각화)</button>
+        <button type="button" class="seg-btn" data-view="exec">① 요약 대시보드 (손익·현금·부문)</button>
+        <button type="button" class="seg-btn" data-view="bs">② 자산·부채·자본금 필터 분석</button>
+      </div>
+      <div class="control-right">
+        <span class="unit-label">재무상태표 금액 단위</span>
+        <div class="segmented" role="group" aria-label="금액 단위 선택">
+          <button type="button" class="seg-btn active" data-unit="jo">조 원</button>
+          <button type="button" class="seg-btn" data-unit="eok">억 원</button>
+          <button type="button" class="seg-btn" data-unit="m">백만 원</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- ZONE A: 요약_대시보드 (Executive Summary + 6 Visualizations) -->
+    <!-- ========================================================== -->
+    <section id="zone-exec" class="zone-section">
+      <div class="section-head">
+        <div>
+          <span class="section-badge sec1">SHEET 01 · 요약_대시보드 &amp; 사업부문별_실적</span>
+          <p class="section-kicker">2026년 1~9월 누적 실적 · 재무건전성 · 현금흐름 · 주주환원 핵심 요약</p>
+          <h2 class="section-title">전사 경영 요약 대시보드 — DS 반도체 초호황과 초우량 순현금 체력</h2>
+        </div>
+        <span class="pill-tag blue">요약 단위: 조 원 / % · 전년 동기 대비</span>
+      </div>
+
+      <!-- 8 Executive KPIs -->
+      <div id="execKpiGrid" class="exec-kpi-grid"></div>
+
+      <!-- Executive Charts Row 1: A1 (Income Leap) + A2 (Margins & ROE/ROA) -->
+      <div id="zone-exec-charts" class="chart-grid-12">
+        <article class="folder-card">
+          <span class="folder-tab">시각화 01 · 수익성 도약</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">전사 손익 도약 비교 (1~9월 누적, 2025 vs 2026)</h3>
+              <p class="card-sub">매출 2.5배 · 매출총이익 6.4배 · 영업이익 22.4배 · 순이익 9.0배 · EBITDA 6.9배</p>
+            </div>
+            <div class="mini-switch">
+              <button type="button" class="mini-btn active" data-a1-mode="amount">금액 (조 원)</button>
+              <button type="button" class="mini-btn" data-a1-mode="mult">성장 배수 (×)</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartA1"></canvas></div>
+          <p class="chart-note">누적 영업이익 237.4조 원(전년 10.6조 대비 +2,139.5%)과 기본주당이익(EPS) 27,065원(+816.2%)으로 압도적 수익성을 기록했습니다.</p>
+        </article>
+
+        <article class="folder-card">
+          <span class="folder-tab sec2">시각화 02 · 마진 &amp; 자본효율성</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">핵심 수익성·자본효율성 비율 (%)</h3>
+              <p class="card-sub">매출총이익률 66.6% · 영업이익률 54.7% · 연환산 ROE 69.9%</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartA2"></canvas></div>
+          <p class="chart-note">영업이익률(OPM)이 1년 만에 +48.6%p(6.1% → 54.7%) 급등했고, 3분기 단일 OPM은 58.6%에 달했습니다.</p>
+        </article>
+      </div>
+
+      <!-- Executive Charts Row 2: A3 (Cash Flow & Shareholder Return) + A4 (Cash Waterfall) -->
+      <div class="chart-grid-2">
+        <article class="folder-card">
+          <span class="folder-tab sec2">시각화 03 · 현금창출 &amp; 주주환원</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">현금흐름 · 설비투자 · 주주환원 (2025 vs 2026 누적)</h3>
+              <p class="card-sub">영업CF 156.5조 · CAPEX 45.7조 · FCF 108.7조 · 총 주주환원 34.4조</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartA3"></canvas></div>
+          <p class="chart-note">설비투자(CAPEX)를 55% 확대하면서도 잉여현금흐름(FCF) 108.7조(+474.6%)와 주주환원 34.4조(+122.1%)를 달성했습니다.</p>
+        </article>
+
+        <article class="folder-card">
+          <span class="folder-tab sec3">시각화 04 · 현금 배분 워터폴</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">2026년 1~9월 영업현금(156.5조) 배분 워터폴</h3>
+              <p class="card-sub">기초현금 12.6조 + 영업CF 156.5조 → 투자·차입상환·환원 → 기말현금 17.0조</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartA4"></canvas></div>
+          <p class="chart-note">단기금융상품 순증(-41.0조)과 차입금 순상환(-27.8조)을 모두 본업 영업현금 내에서 무차입 소화했습니다.</p>
+        </article>
+      </div>
+
+      <!-- Executive Charts Row 3: A5 (DS vs DX Segments) + A6 (Net Cash Bridge & Health Gauges) -->
+      <div class="chart-grid-2">
+        <article class="folder-card">
+          <span class="folder-tab">시각화 05 · 사업부문별 실적 (주석 27)</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">DS(반도체) vs DX(모바일·가전) 매출·영업이익·EBITDA</h3>
+              <p class="card-sub" id="a5Sub">1~9월 누적: DS 영업이익 +246.2조 (OPM 69.9%) vs DX -8.8조 (OPM -8.2%)</p>
+            </div>
+            <div class="mini-switch">
+              <button type="button" class="mini-btn active" data-a5-period="cum">1~9월 누적</button>
+              <button type="button" class="mini-btn" data-a5-period="q3">3분기 단일</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartA5"></canvas></div>
+          <p class="chart-note">DS 부문 매출은 전년 대비 +316.1%(352.4조), EBITDA 마진은 78.1%(3분기 단일 OPM 72.8%)를 기록했습니다.</p>
+        </article>
+
+        <article class="folder-card">
+          <span class="folder-tab sec4">시각화 06 · 순현금 전환 &amp; 건전성</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">현금성 자산 vs 총차입금 → 순현금 +59.0조 전환</h3>
+              <p class="card-sub">순차입 -14.1조(2025.12) → 순현금 +59.0조(2026.09), +73.1조 개선</p>
+            </div>
+          </div>
+          <div class="chart-box short"><canvas id="chartA6"></canvas></div>
+          <div class="gauge-strip">
+            <div class="gauge-item">
+              <div class="gauge-top"><span>부채비율 (↓우량)</span><strong>25.7%</strong></div>
+              <div class="gauge-track"><div class="gauge-fill" style="width:25.7%;background:var(--sec2-accent);"></div></div>
+            </div>
+            <div class="gauge-item">
+              <div class="gauge-top"><span>유동비율 (275.2%)</span><strong>275.2%</strong></div>
+              <div class="gauge-track"><div class="gauge-fill" style="width:92%;background:var(--sec1-accent);"></div></div>
+            </div>
+            <div class="gauge-item">
+              <div class="gauge-top"><span>자기자본비율</span><strong>79.5%</strong></div>
+              <div class="gauge-track"><div class="gauge-fill" style="width:79.5%;background:var(--sec3-accent);"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 요약_대시보드 3-Block Mirror Table -->
+      <article id="zone-exec-table" class="folder-card">
+        <span class="folder-tab sec2">요약_대시보드 원문 지표표 (25개 핵심 지표)</span>
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">엑셀 <code>요약_대시보드</code> 시트 3대 블록 전체 보기</h3>
+            <p class="card-sub">① 수익성 핵심 지표 · ② 재무건전성·안정성 지표 · ③ 현금흐름 및 주주환원</p>
+          </div>
+          <div class="summary-tabs" id="summaryTabs">
+            <button type="button" class="sum-tab active" data-sum="all">전체 (25개)</button>
+            <button type="button" class="sum-tab" data-sum="profit">① 수익성 (8)</button>
+            <button type="button" class="sum-tab" data-sum="health">② 재무건전성 (11)</button>
+            <button type="button" class="sum-tab" data-sum="cash">③ 현금·주주환원 (6)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">핵심 지표</th>
+                <th class="num" style="width:13%;">2026 / 3분기말</th>
+                <th class="num" style="width:13%;">2025 / 전기말</th>
+                <th class="num" style="width:13%;">증감 / 변동</th>
+                <th class="num" style="width:11%;">증감률</th>
+                <th style="width:22%;">핵심 해석 / 진단</th>
+              </tr>
+            </thead>
+            <tbody id="execSummaryTbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- ZONE B: 재무상태표 (자산 · 부채 · 자본 · 자본금 실시간 필터 분석) -->
+    <!-- ================================================================== -->
+    <section id="zone-bs" class="zone-section">
+      <div id="zone-bs-filter" class="section-head">
+        <div>
+          <span class="section-badge sec3">SHEET 02 · 재무상태표 (자산 · 부채 · 자본 · 자본금 필터 탐색기)</span>
+          <p class="section-kicker">제58기 3분기말(2026.09.30) vs 제57기말(2025.12.31) · 34개 세부 계정 실시간 필터링</p>
+          <h2 class="section-title">자산 · 부채 · 자본금별 인터랙티브 필터 분석</h2>
+        </div>
+        <span class="pill-tag taupe">대차평균 검증: 자산 535.4조 = 부채 109.5조 + 자본 425.9조</span>
+      </div>
+
+      <!-- Interactive Filter Console -->
+      <div class="filter-console">
+        <!-- 5 One-Click Primary Filter Buttons (전체 / 자산 / 부채 / 자본 전체 / 자본금만) -->
+        <div class="major-pills" id="majorPills" role="group" aria-label="자산 부채 자본 자본금 필터"></div>
+
+        <!-- Secondary Granular Filters -->
+        <div class="sub-filters">
+          <div class="field">
+            <label for="subSelect">중분류 필터</label>
+            <select id="subSelect"><option value="ALL">전체 중분류</option></select>
+          </div>
+          <div class="field">
+            <label for="dirSelect">전기말 대비 증감 방향</label>
+            <select id="dirSelect">
+              <option value="ALL">전체 증감 방향</option>
+              <option value="UP">증가 계정 (+)</option>
+              <option value="DOWN">감소 계정 (-)</option>
+              <option value="FLAT">변동 없음 (0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sizeSelect">당기말 금액 규모</label>
+            <select id="sizeSelect">
+              <option value="ALL">전체 금액 규모</option>
+              <option value="XL">50조 원 이상</option>
+              <option value="L">10조 ~ 50조 원</option>
+              <option value="M">1조 ~ 10조 원</option>
+              <option value="S">1조 원 미만 (자본금 포함)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="searchInput">계정과목 · 중분류 · 주석 검색</label>
+            <input id="searchInput" type="search" placeholder="예: 자본금, 매출채권, 차입금, 이익잉여금, 주석 26..." />
+          </div>
+          <button type="button" id="resetFilterBtn" class="btn" style="height:36px;">필터 초기화</button>
+        </div>
+
+        <div class="filter-summary-bar">
+          <div class="active-chips" id="activeChips"></div>
+          <div id="filterResultHeadline" style="font-weight:800;color:var(--text-primary);"></div>
+        </div>
+      </div>
+
+      <!-- 6 Live Filtered Balance Sheet KPIs -->
+      <div id="bsKpiGrid" class="bs-kpi-grid"></div>
+
+      <!-- Balance Sheet Charts Row 1: B1 (Asset/Liab/Equity/Capital) + B2 (Filtered Donut) -->
+      <div id="zone-bs-charts" class="chart-grid-12">
+        <article class="folder-card">
+          <span class="folder-tab">시각화 07 · 자산·부채·자본·자본금 비교</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">자산 · 부채 · 자본 · 자본금 전기말 vs 3분기말</h3>
+              <p class="card-sub">막대를 클릭하면 해당 분류(자산/부채/자본/자본금)로 즉시 필터링됩니다</p>
+            </div>
+            <div class="mini-switch">
+              <button type="button" class="mini-btn active" data-b1-scale="linear">일반 스케일</button>
+              <button type="button" class="mini-btn" data-b1-scale="log">로그 스케일 (자본금 강조)</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartB1"></canvas></div>
+          <p class="chart-note" id="b1Note">자본금은 우선주(1,195억) + 보통주(7,780억) = 총 8,975억 원(0.9조)으로 로그 스케일에서 비교가 더욱 선명합니다.</p>
+        </article>
+
+        <article class="folder-card">
+          <span class="folder-tab sec2">시각화 08 · 필터 결과 구성비</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="b2Title">필터 결과 세부 계정 구성비 도넛</h3>
+              <p class="card-sub" id="b2Sub">선택된 조건 내 상위 계정과목 비중</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartB2"></canvas></div>
+        </article>
+      </div>
+
+      <!-- Balance Sheet Charts Row 2: B3 (Sub-Category Compare) + B4 (Top 10 Change Diverging) -->
+      <div class="chart-grid-2">
+        <article class="folder-card">
+          <span class="folder-tab sec3">시각화 09 · 중분류별 변화</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">중분류별 전기말 vs 3분기말 비교</h3>
+              <p class="card-sub">유동/비유동 자산·부채 · 자본금 · 자본잉여·이익잉여금 (클릭하여 중분류 필터)</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartB3"></canvas></div>
+        </article>
+
+        <article class="folder-card">
+          <span class="folder-tab">시각화 10 · 증감액 TOP 10</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="b4Title">필터 내 전기말 대비 증감액 TOP 10 (발산형)</h3>
+              <p class="card-sub">증가(+)는 블루/그린, 감소(-)는 코랄로 표시</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartB4"></canvas></div>
+        </article>
+      </div>
+
+      <!-- Balance Sheet Charts Row 3: B5 (100% Structure Shift) + B6 (Scatter / Radar Toggle) -->
+      <div class="chart-grid-2">
+        <article class="folder-card">
+          <span class="folder-tab sec4">시각화 11 · 100% 재무구조 변화</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">대차대조표 100% 구성비 변화 (2025.12 vs 2026.09)</h3>
+              <p class="card-sub">자산 구성(유동 vs 비유동) 및 자본조달 구성(유동부채·비유동부채·자본금·잉여금)</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartB5"></canvas></div>
+        </article>
+
+        <article class="folder-card">
+          <span class="folder-tab sec2">시각화 12 · 계정 분포 &amp; 건전성 레이더</span>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="b6Title">계정별 규모 vs 증감률 분포 (버블 차트)</h3>
+              <p class="card-sub" id="b6Sub">필터된 계정의 당기말 규모와 전기말 대비 증감률 상관관계</p>
+            </div>
+            <div class="mini-switch">
+              <button type="button" class="mini-btn active" data-b6-mode="scatter">규모×증감률 분포</button>
+              <button type="button" class="mini-btn" data-b6-mode="radar">재무건전성 레이더</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartB6"></canvas></div>
+        </article>
+      </div>
+
+      <!-- Visualization 13: Interactive 3-Column Balance Sheet Hierarchy Matrix -->
+      <article id="zone-bs-matrix" class="folder-card" style="margin-bottom:18px;">
+        <span class="folder-tab sec3">시각화 13 · 자산 · 부채 · 자본(자본금) 3단 계층 매트릭스</span>
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">재무상태표 전체 구조 한눈에 보기 (계정 클릭 시 상세 분석 모달)</h3>
+            <p class="card-sub">필터와 일치하는 계정은 선명하게 강조되며, 각 항목의 그룹 내 비중 막대를 실시간으로 표시합니다.</p>
+          </div>
+        </div>
+        <div id="matrixGrid" class="matrix-grid"></div>
+      </article>
+
+      <!-- Full Sortable 10-Column Balance Sheet Table -->
+      <article id="zone-bs-table" class="folder-card">
+        <span class="folder-tab sec4">재무상태표 세부 계정 명세표 (정렬 · 검색 · 상세 모달)</span>
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">필터 결과 세부 계정과목 표</h3>
+            <p class="card-sub">열 제목을 클릭하여 정렬하고, 행을 클릭하면 해당 계정의 상세 분석 창이 열립니다.</p>
+          </div>
+          <span id="tableCountBadge" class="pill-tag">34개 계정 표시 중</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="major">대분류 ⇅</th>
+                <th class="sortable" data-sort="sub">중분류 ⇅</th>
+                <th class="sortable" data-sort="name">세부 계정과목 ⇅</th>
+                <th>주석</th>
+                <th class="num sortable" data-sort="prev">전기말 (25.12) ⇅</th>
+                <th class="num sortable" data-sort="cur">3분기말 (26.09) ⇅</th>
+                <th class="num sortable" data-sort="diff">증감액 ⇅</th>
+                <th class="num sortable" data-sort="pct">증감률 ⇅</th>
+                <th class="num sortable" data-sort="assetShare">자산총계 비중 ⇅</th>
+                <th class="num">필터 내 비중</th>
+              </tr>
+            </thead>
+            <tbody id="bsTableBody"></tbody>
+            <tfoot id="bsTableFoot"></tfoot>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <footer class="dash-footer">
+      <div><strong>삼성전자(별도) 2026년 3분기 재무 분석 대시보드</strong> · 출처: DART [삼성전자]분기검토보고서 (2026.11.16 공시)</div>
+      <div>도담인재창의교육원 · 박옥심 강사 | 지역 재직자 AI 강사 역량강화 과정</div>
+    </footer>
+  </main>
+
+  <!-- Account Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div id="modalCat" style="font-size:11.5px;font-weight:800;color:var(--sec1-accent);margin-bottom:2px;"></div>
+          <h3 id="modalTitle" style="font-size:18px;font-weight:800;"></h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn" style="padding:4px 10px;">닫기 ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERBATIM DEFAULT DATA FROM 삼성전자_2026_3분기_재무제표_분석.xlsx
+    // =========================================================================
+    const DEFAULT_BS_DATA = [
+      {major:"자산",sub:"유동자산",name:"현금및현금성자산",note:"3, 26",cur:17010538,prev:12581632},
+      {major:"자산",sub:"유동자산",name:"단기금융상품",note:"3, 26",cur:53167476,prev:12332721},
+      {major:"자산",sub:"유동자산",name:"매출채권",note:"3, 26",cur:146487171,prev:42081734},
+      {major:"자산",sub:"유동자산",name:"미수금",note:"3, 26",cur:3742574,prev:2146762},
+      {major:"자산",sub:"유동자산",name:"선급비용",note:"",cur:1640850,prev:1474647},
+      {major:"자산",sub:"유동자산",name:"재고자산",note:"5",cur:41599853,prev:28051916},
+      {major:"자산",sub:"유동자산",name:"기타유동자산",note:"3, 26",cur:4047662,prev:2770017},
+      {major:"자산",sub:"비유동자산",name:"기타포괄손익-공정가치금융자산",note:"3, 4, 26",cur:3931247,prev:4248587},
+      {major:"자산",sub:"비유동자산",name:"종속기업, 관계기업 및 공동기업 투자",note:"6",cur:59968254,prev:59498635},
+      {major:"자산",sub:"비유동자산",name:"유형자산",note:"7",cur:169023885,prev:155360355},
+      {major:"자산",sub:"비유동자산",name:"무형자산",note:"8",cur:10025672,prev:11233489},
+      {major:"자산",sub:"비유동자산",name:"순확정급여자산",note:"11",cur:5930583,prev:3367162},
+      {major:"자산",sub:"비유동자산",name:"이연법인세자산",note:"",cur:12723178,prev:19320422},
+      {major:"자산",sub:"비유동자산",name:"기타비유동자산",note:"3, 26",cur:6085620,prev:4433972},
+      {major:"부채",sub:"유동부채",name:"매입채무",note:"3, 26",cur:21214568,prev:14247155},
+      {major:"부채",sub:"유동부채",name:"단기차입금",note:"3, 9, 26",cur:6263855,prev:15375658},
+      {major:"부채",sub:"유동부채",name:"미지급금",note:"3, 26",cur:29265489,prev:21165572},
+      {major:"부채",sub:"유동부채",name:"선수금",note:"14",cur:542988,prev:450101},
+      {major:"부채",sub:"유동부채",name:"예수금",note:"3, 26",cur:523085,prev:495432},
+      {major:"부채",sub:"유동부채",name:"미지급비용",note:"3, 14, 26",cur:12219420,prev:11031657},
+      {major:"부채",sub:"유동부채",name:"당기법인세부채",note:"",cur:19681268,prev:3811821},
+      {major:"부채",sub:"유동부채",name:"유동성장기부채",note:"3, 9, 10, 26",cur:220997,prev:268801},
+      {major:"부채",sub:"유동부채",name:"충당부채",note:"12",cur:6924756,prev:5724412},
+      {major:"부채",sub:"유동부채",name:"기타유동부채",note:"3, 14, 26",cur:415790,prev:364772},
+      {major:"부채",sub:"비유동부채",name:"사채",note:"3, 10, 26",cur:6768,prev:7134},
+      {major:"부채",sub:"비유동부채",name:"장기차입금",note:"3, 9, 26",cur:4718965,prev:23399087},
+      {major:"부채",sub:"비유동부채",name:"장기미지급금",note:"3, 26",cur:3701239,prev:5223964},
+      {major:"부채",sub:"비유동부채",name:"장기충당부채",note:"12",cur:2948215,prev:2226960},
+      {major:"부채",sub:"비유동부채",name:"기타비유동부채",note:"3, 14, 26",cur:865549,prev:779442},
+      {major:"자본",sub:"자본금",name:"우선주자본금",note:"",cur:119467,prev:119467},
+      {major:"자본",sub:"자본금",name:"보통주자본금",note:"",cur:778047,prev:778047},
+      {major:"자본",sub:"자본잉여·이익잉여금",name:"주식발행초과금",note:"",cur:4403893,prev:4403893},
+      {major:"자본",sub:"자본잉여·이익잉여금",name:"이익잉여금",note:"16",cur:418879075,prev:254566830},
+      {major:"자본",sub:"자본잉여·이익잉여금",name:"기타자본항목",note:"17",cur:1691129,prev:-5538154}
+    ];
+
+    const DEFAULT_SUMMARY_ROWS = [
+      // ① 수익성 (1~9월 누적)
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"누적 매출액 (조 원)", cur:"433.8조", prev:"173.1조", diff:"+260.7조", pct:"+150.6%", note:"DS 초호황으로 2.5배 도약", numCur:433.8, numPrev:173.1, positive:true},
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"누적 매출총이익 (조 원)", cur:"288.8조", prev:"45.4조", diff:"+243.4조", pct:"+536.2%", note:"매출총이익률 66.6% 기록", numCur:288.8, numPrev:45.4, positive:true},
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"누적 영업이익 (조 원)", cur:"237.4조", prev:"10.6조", diff:"+226.8조", pct:"+2,139.5%", note:"전년 대비 22.4배 폭증", numCur:237.4, numPrev:10.6, positive:true},
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"누적 분기순이익 (조 원)", cur:"178.3조", prev:"19.8조", diff:"+158.5조", pct:"+800.3%", note:"전년 대비 9.0배 성장", numCur:178.3, numPrev:19.8, positive:true},
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"누적 EBITDA (조 원)", cur:"268.7조", prev:"38.7조", diff:"+230.0조", pct:"+594.2%", note:"영업이익+유·무형상각비 (마진 61.9%)", numCur:268.7, numPrev:38.7, positive:true},
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"영업이익률 (OPM)", cur:"54.7%", prev:"6.1%", diff:"+48.6%p", pct:"-", note:"3분기 단일 58.6% 달성", numCur:54.7, numPrev:6.1, positive:true},
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"분기순이익률 (NPM)", cur:"41.1%", prev:"11.4%", diff:"+29.7%p", pct:"-", note:"법인세 납부 후에도 41.1%", numCur:41.1, numPrev:11.4, positive:true},
+      {block:"profit", blockTitle:"① 수익성 핵심 지표 (1~9월 누적)", metric:"기본주당이익 (EPS, 누적)", cur:"27,065원", prev:"2,954원", diff:"+24,111원", pct:"+816.2%", note:"3분기 단일 10,869원", numCur:27065, numPrev:2954, positive:true},
+      // ② 재무건전성·안정성
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"자산총계 (조 원)", cur:"535.4조", prev:"358.9조", diff:"+176.5조", pct:"+49.2%", note:"유동자산 166.3조 급증", numCur:535.4, numPrev:358.9, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"부채총계 (조 원)", cur:"109.5조", prev:"104.6조", diff:"+4.9조", pct:"+4.7%", note:"차입금 감축으로 증가 억제", numCur:109.5, numPrev:104.6, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"자본총계 (조 원)", cur:"425.9조", prev:"254.3조", diff:"+171.5조", pct:"+67.4%", note:"이익잉여금 418.9조 축적", numCur:425.9, numPrev:254.3, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"현금·단기금융상품 (조 원)", cur:"70.2조", prev:"24.9조", diff:"+45.3조", pct:"+181.7%", note:"풍부한 가용 유동성 확보", numCur:70.2, numPrev:24.9, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"총차입금 (조 원)", cur:"11.2조", prev:"39.1조", diff:"-27.8조", pct:"-71.3%", note:"장·단기 차입금 대폭 상환", numCur:11.2, numPrev:39.1, positive:false},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"순현금 (현금성 - 총차입금)", cur:"+59.0조", prev:"-14.1조", diff:"+73.1조", pct:"-", note:"순차입 → 순현금 59.0조 전환", numCur:59.0, numPrev:-14.1, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"부채비율 (부채/자본)", cur:"25.7%", prev:"41.1%", diff:"-15.4%p", pct:"-", note:"초우량 재무안정성 (25.7%)", numCur:25.7, numPrev:41.1, positive:false},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"유동비율 (유동자산/유동부채)", cur:"275.2%", prev:"139.1%", diff:"+136.1%p", pct:"-", note:"단기 지급여력 275.2%", numCur:275.2, numPrev:139.1, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"자기자본비율 (자본/자산)", cur:"79.5%", prev:"70.9%", diff:"+8.7%p", pct:"-", note:"자본 비중 79.5%로 확대", numCur:79.5, numPrev:70.9, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"연환산 ROE (누적순이익×4/3)", cur:"69.9%", prev:"-", diff:"-", pct:"-", note:"평균 자기자본 기준 연환산", numCur:69.9, numPrev:null, positive:true},
+      {block:"health", blockTitle:"② 재무건전성·안정성 지표 (2026.09.30 vs 2025.12.31)", metric:"연환산 ROA (누적순이익×4/3)", cur:"53.2%", prev:"-", diff:"-", pct:"-", note:"평균 총자산 기준 연환산", numCur:53.2, numPrev:null, positive:true},
+      // ③ 현금흐름 및 주주환원
+      {block:"cash", blockTitle:"③ 현금흐름 및 주주환원 (1~9월 누적)", metric:"영업활동 현금흐름 (조 원)", cur:"156.5조", prev:"51.5조", diff:"+105.0조", pct:"+203.7%", note:"본업 현금 전년비 3.0배", numCur:156.5, numPrev:51.5, positive:true},
+      {block:"cash", blockTitle:"③ 현금흐름 및 주주환원 (1~9월 누적)", metric:"설비투자 CAPEX (조 원)", cur:"45.7조", prev:"29.4조", diff:"+16.2조", pct:"+55.0%", note:"유형자산 투자 55% 확대", numCur:45.7, numPrev:29.4, positive:true},
+      {block:"cash", blockTitle:"③ 현금흐름 및 주주환원 (1~9월 누적)", metric:"잉여현금흐름 FCF (조 원)", cur:"108.7조", prev:"18.9조", diff:"+89.7조", pct:"+474.6%", note:"투자 후에도 108.7조 잉여", numCur:108.7, numPrev:18.9, positive:true},
+      {block:"cash", blockTitle:"③ 현금흐름 및 주주환원 (1~9월 누적)", metric:"배당금 지급 (조 원)", cur:"8.7조", prev:"7.4조", diff:"+1.3조", pct:"+17.8%", note:"분기 배당 지속 확대", numCur:8.7, numPrev:7.4, positive:true},
+      {block:"cash", blockTitle:"③ 현금흐름 및 주주환원 (1~9월 누적)", metric:"자기주식 취득 (조 원)", cur:"25.8조", prev:"8.1조", diff:"+17.6조", pct:"+216.3%", note:"9월말 이후 2.47조 추가 취득", numCur:25.8, numPrev:8.1, positive:true},
+      {block:"cash", blockTitle:"③ 현금흐름 및 주주환원 (1~9월 누적)", metric:"총 주주환원액 (배당+자사주)", cur:"34.4조", prev:"15.5조", diff:"+18.9조", pct:"+122.1%", note:"총 34.4조 원 주주환원 실행", numCur:34.4, numPrev:15.5, positive:true}
+    ];
+
+    const DEFAULT_SEGMENTS = {
+      cum: {
+        labels: ["DS 부문 (반도체)", "DX 부문 (모바일·가전)"],
+        rev26: [352.4, 107.2],
+        op26: [246.2, -8.8],
+        ebitda26: [275.3, -6.9],
+        op25: [6.0, 4.6],
+        opm26: [69.9, -8.2]
+      },
+      q3: {
+        labels: ["DS 부문 (3Q 단일)", "DX 부문 (3Q 단일)"],
+        rev26: [144.9, 39.8],
+        op26: [105.5, -2.7],
+        ebitda26: [115.3, -2.1],
+        op25: [6.4, 1.5],
+        opm26: [72.8, -6.9]
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      bsData: DEFAULT_BS_DATA.map(d => ({ ...d })),
+      summaryRows: DEFAULT_SUMMARY_ROWS.map(d => ({ ...d })),
+      segments: JSON.parse(JSON.stringify(DEFAULT_SEGMENTS)),
+      view: "all",       // all | exec | bs
+      unit: "jo",        // jo | eok | m
+      sumTab: "all",     // all | profit | health | cash
+      a1Mode: "amount",  // amount | mult
+      a5Period: "cum",   // cum | q3
+      b1Scale: "linear", // linear | log
+      b6Mode: "scatter", // scatter | radar
+      filters: {
+        major: "ALL",    // ALL | 자산 | 부채 | 자본 | 자본금
+        sub: "ALL",
+        dir: "ALL",
+        size: "ALL",
+        search: ""
+      },
+      sort: { key: "cur", dir: "desc" }
+    };
+
+    const charts = {};
+
+    // =========================================================================
+    // 3. FORMATTING HELPERS (Exact Accounting Conversions)
+    // =========================================================================
+    function fmtVal(mVal, unit = state.unit, signed = false) {
+      if (mVal === null || mVal === undefined || Number.isNaN(mVal)) return "-";
+      const sign = signed && mVal > 0 ? "+" : (mVal < 0 ? "-" : "");
+      const abs = Math.abs(mVal);
+      if (unit === "jo") {
+        const v = abs / 1e6;
+        const decimals = v < 10 ? 2 : 1;
+        return `${sign}${v.toLocaleString("ko-KR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}조`;
+      }
+      if (unit === "eok") {
+        const v = abs / 100;
+        return `${sign}${Math.round(v).toLocaleString("ko-KR")}억`;
+      }
+      return `${sign}${Math.round(abs).toLocaleString("ko-KR")}백만`;
+    }
+
+    function toUnitNum(mVal, unit = state.unit) {
+      if (unit === "jo") return +(mVal / 1e6).toFixed(2);
+      if (unit === "eok") return +(mVal / 100).toFixed(1);
+      return Math.round(mVal);
+    }
+
+    function unitSuffix(unit = state.unit) {
+      return unit === "jo" ? "조 원" : (unit === "eok" ? "억 원" : "백만 원");
+    }
+
+    function fmtPct(cur, prev) {
+      if (prev === 0) return cur === 0 ? "0.0%" : "신규";
+      const pct = ((cur - prev) / Math.abs(prev)) * 100;
+      const sign = pct > 0 ? "+" : "";
+      return `${sign}${pct.toFixed(1)}%`;
+    }
+
+    function rawPct(cur, prev) {
+      if (prev === 0) return 0;
+      return ((cur - prev) / Math.abs(prev)) * 100;
+    }
+
+    function getTotals(data = state.bsData) {
+      const sumBy = pred => data.filter(pred).reduce((s, d) => ({ cur: s.cur + d.cur, prev: s.prev + d.prev }), { cur: 0, prev: 0 });
+      const asset = sumBy(d => d.major === "자산");
+      const liab = sumBy(d => d.major === "부채");
+      const equity = sumBy(d => d.major === "자본");
+      const cap = sumBy(d => d.sub === "자본금");
+      const curAsset = sumBy(d => d.sub === "유동자산");
+      const nonCurAsset = sumBy(d => d.sub === "비유동자산");
+      const curLiab = sumBy(d => d.sub === "유동부채");
+      const nonCurLiab = sumBy(d => d.sub === "비유동부채");
+      const capSurplus = sumBy(d => d.major === "자본" && d.sub !== "자본금");
+      return { asset, liab, equity, cap, curAsset, nonCurAsset, curLiab, nonCurLiab, capSurplus };
+    }
+
+    // =========================================================================
+    // 4. ZONE A: EXECUTIVE DASHBOARD RENDERING (6 CHARTS + 8 KPIS + TABLE)
+    // =========================================================================
+    function renderExecKPIs() {
+      const findM = kw => state.summaryRows.find(r => r.metric.includes(kw));
+      const rev = findM("매출액") || { cur: "433.8조", prev: "173.1조", pct: "+150.6%" };
+      const op = findM("영업이익 (조") || { cur: "237.4조", prev: "10.6조", pct: "+2,139.5%" };
+      const ni = findM("분기순이익 (조") || { cur: "178.3조", prev: "19.8조", pct: "+800.3%" };
+      const ebitda = findM("EBITDA") || { cur: "268.7조", prev: "38.7조", pct: "+594.2%" };
+      const asset = findM("자산총계") || { cur: "535.4조", prev: "358.9조", pct: "+49.2%" };
+      const netCash = findM("순현금") || { cur: "+59.0조", prev: "-14.1조", diff: "+73.1조" };
+      const ocf = findM("영업활동") || { cur: "156.5조", prev: "51.5조", pct: "+203.7%" };
+      const shr = findM("총 주주환원") || { cur: "34.4조", prev: "15.5조", pct: "+122.1%" };
+
+      const cards = [
+        { cls: "t-blue", label: "누적 매출액 (1~9월)", val: rev.cur, chip: rev.pct, chipCls: "", sub: `전년 ${rev.prev} 대비 2.5배 도약` },
+        { cls: "t-blue", label: "누적 영업이익 (OPM 54.7%)", val: op.cur, chip: op.pct, chipCls: "", sub: `전년 ${op.prev} 대비 22.4배 폭증` },
+        { cls: "t-green", label: "누적 분기순이익 (NPM 41.1%)", val: ni.cur, chip: ni.pct, chipCls: "", sub: `기본 EPS 27,065원 (+816.2%)` },
+        { cls: "t-green", label: "누적 EBITDA (마진 61.9%)", val: ebitda.cur, chip: ebitda.pct, chipCls: "", sub: `전년 ${ebitda.prev} · 현금창출력 급증` },
+        { cls: "t-taupe", label: "자산총계 (부채비율 25.7%)", val: asset.cur, chip: asset.pct, chipCls: "blue", sub: `자본 425.9조(79.5%) · 부채 109.5조` },
+        { cls: "t-taupe", label: "순현금 (현금성 − 총차입)", val: netCash.cur, chip: "+73.1조 전환", chipCls: "", sub: `현금성 70.2조 − 차입금 11.2조` },
+        { cls: "t-beige", label: "영업현금흐름 / FCF", val: ocf.cur, chip: ocf.pct, chipCls: "", sub: `CAPEX 45.7조 · 잉여현금 FCF 108.7조` },
+        { cls: "t-beige", label: "총 주주환원 (배당+자사주)", val: shr.cur, chip: shr.pct, chipCls: "taupe", sub: `배당 8.7조 + 자기주식 취득 25.8조` }
+      ];
+      document.getElementById("execKpiGrid").innerHTML = cards.map(c => `
+        <div class="kpi-folder ${c.cls}">
+          <div class="kpi-top">
+            <span class="kpi-label">${c.label}</span>
+            <span class="kpi-chip ${c.chipCls}">${c.chip}</span>
+          </div>
+          <div class="kpi-val">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+    }
+
+    function renderExecCharts() {
+      const commonFont = { family: "'Pretendard Variable', Pretendard, sans-serif", size: 11.5 };
+
+      // Chart A1: Income Leap (Amount vs Multiple)
+      destroyChart("A1");
+      const a1Labels = ["매출액", "매출총이익", "영업이익", "분기순이익", "EBITDA"];
+      const v25 = [173.1, 45.4, 10.6, 19.8, 38.7];
+      const v26 = [433.8, 288.8, 237.4, 178.3, 268.7];
+      const mults = v26.map((v, i) => +(v / v25[i]).toFixed(1));
+
+      charts.A1 = new Chart(document.getElementById("chartA1"), {
+        type: "bar",
+        data: state.a1Mode === "amount" ? {
+          labels: a1Labels,
+          datasets: [
+            { label: "2025 누적 (조 원)", data: v25, backgroundColor: "#D4D8DF", borderColor: "#A9B2BE", borderWidth: 1, borderRadius: 6 },
+            { label: "2026 누적 (조 원)", data: v26, backgroundColor: "#3B6A9C", borderRadius: 6 }
+          ]
+        } : {
+          labels: a1Labels,
+          datasets: [
+            { label: "전년 대비 성장 배수 (배)", data: mults, backgroundColor: ["#7FA2C7","#5E8AB8","#3B6A9C","#45724E","#89A98A"], borderRadius: 7 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { font: commonFont, boxWidth: 12 } },
+            tooltip: {
+              callbacks: {
+                label: ctx => state.a1Mode === "amount"
+                  ? `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString("ko-KR")}조 원`
+                  : `전년 대비 ${ctx.parsed.y}배 성장`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: commonFont } },
+            y: {
+              grid: { color: "#ECECE6" },
+              ticks: { font: commonFont, callback: v => state.a1Mode === "amount" ? `${v}조` : `${v}배` }
+            }
+          }
+        }
+      });
+
+      // Chart A2: Profitability & Capital Efficiency Ratios (%)
+      destroyChart("A2");
+      charts.A2 = new Chart(document.getElementById("chartA2"), {
+        type: "bar",
+        data: {
+          labels: ["자기자본비율", "연환산 ROE", "매출총이익률", "EBITDA 마진", "영업이익률(OPM)", "연환산 ROA", "순이익률(NPM)"],
+          datasets: [
+            { label: "2025 기준 (%)", data: [70.9, 0, 26.2, 22.4, 6.1, 0, 11.4], backgroundColor: "#DDDAD0", borderRadius: 5 },
+            { label: "2026.3Q (%)", data: [79.5, 69.9, 66.6, 61.9, 54.7, 53.2, 41.1], backgroundColor: "#45724E", borderRadius: 5 }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { font: commonFont, boxWidth: 12 } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ctx.parsed.x === 0 ? `${ctx.dataset.label}: 연환산 비교 미산출` : `${ctx.dataset.label}: ${ctx.parsed.x}%`
+              }
+            }
+          },
+          scales: {
+            x: { max: 90, grid: { color: "#ECECE6" }, ticks: { font: commonFont, callback: v => `${v}%` } },
+            y: { grid: { display: false }, ticks: { font: commonFont } }
+          }
+        }
+      });
+
+      // Chart A3: Cash Flow, CAPEX, FCF & Shareholder Return
+      destroyChart("A3");
+      charts.A3 = new Chart(document.getElementById("chartA3"), {
+        type: "bar",
+        data: {
+          labels: ["영업CF", ["설비투자","CAPEX"], ["잉여현금","FCF"], ["배당금","지급"], ["자기주식","취득"], ["총 주주","환원액"]],
+          datasets: [
+            { label: "2025 누적 (조)", data: [51.5, 29.4, 18.9, 7.4, 8.1, 15.5], backgroundColor: "#D8DCD4", borderRadius: 5 },
+            { label: "2026 누적 (조)", data: [156.5, 45.7, 108.7, 8.7, 25.8, 34.4], backgroundColor: ["#3B6A9C","#8A6A46","#45724E","#7FA2C7","#6A6652","#272823"], borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { font: commonFont, boxWidth: 12 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}조 원` } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: commonFont } },
+            y: { grid: { color: "#ECECE6" }, ticks: { font: commonFont, callback: v => `${v}조` } }
+          }
+        }
+      });
+
+      // Chart A4: Cash Waterfall (Floating Bar)
+      destroyChart("A4");
+      // 12.6 + 156.5 = 169.1 -> -45.7 (123.4) -> -41.0 (82.4) -> -27.8 (54.6) -> -25.8 (28.8) -> -8.7 (20.1) -> -3.1 기타 (17.0)
+      const wfLabels = ["기초현금", "영업CF", "CAPEX", ["단기금융","순증"], ["차입금","순상환"], ["자사주","취득"], ["배당금","지급"], ["기타","조정"], "기말현금"];
+      const wfRanges = [
+        [0, 12.6],
+        [12.6, 169.1],
+        [123.4, 169.1],
+        [82.4, 123.4],
+        [54.6, 82.4],
+        [28.8, 54.6],
+        [20.1, 28.8],
+        [17.0, 20.1],
+        [0, 17.0]
+      ];
+      const wfNotes = ["12.6조", "+156.5조", "-45.7조", "-41.0조", "-27.8조", "-25.8조", "-8.7조", "-3.1조", "17.0조"];
+      const wfColors = ["#90A1B5", "#3B6A9C", "#B89D7A", "#89A98A", "#B84A43", "#6A6652", "#8A6A46", "#CAC4B8", "#272823"];
+
+      charts.A4 = new Chart(document.getElementById("chartA4"), {
+        type: "bar",
+        data: {
+          labels: wfLabels,
+          datasets: [{ label: "현금 흐름 단계 (조 원)", data: wfRanges, backgroundColor: wfColors, borderRadius: 5, borderSkipped: false }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `${Array.isArray(wfLabels[ctx.dataIndex]) ? wfLabels[ctx.dataIndex].join(" ") : wfLabels[ctx.dataIndex]}: ${wfNotes[ctx.dataIndex]}` } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { ...commonFont, size: 10.5 } } },
+            y: { grid: { color: "#ECECE6" }, ticks: { font: commonFont, callback: v => `${v}조` } }
+          }
+        }
+      });
+
+      // Chart A5: DS vs DX Segments
+      destroyChart("A5");
+      const seg = state.segments[state.a5Period];
+      document.getElementById("a5Sub").textContent = state.a5Period === "cum"
+        ? `1~9월 누적: DS 영업이익 +246.2조 (OPM 69.9%) vs DX -8.8조 (OPM -8.2%)`
+        : `3분기 단일: DS 영업이익 +105.5조 (OPM 72.8%) vs DX -2.7조 (OPM -6.9%)`;
+
+      charts.A5 = new Chart(document.getElementById("chartA5"), {
+        type: "bar",
+        data: {
+          labels: seg.labels,
+          datasets: [
+            { label: "2026 매출액 (조)", data: seg.rev26, backgroundColor: "#90B4DA", borderRadius: 6 },
+            { label: "2026 영업이익 (조)", data: seg.op26, backgroundColor: ctx => ctx.raw >= 0 ? "#3B6A9C" : "#B84A43", borderRadius: 6 },
+            { label: "2026 EBITDA (조)", data: seg.ebitda26, backgroundColor: ctx => ctx.raw >= 0 ? "#45724E" : "#D17B74", borderRadius: 6 },
+            { label: "2025 영업이익 (조)", data: seg.op25, backgroundColor: "#D6D3C9", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { font: commonFont, boxWidth: 11 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y > 0 ? "+" : ""}${ctx.parsed.y}조 원` } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: commonFont } },
+            y: { grid: { color: "#ECECE6" }, ticks: { font: commonFont, callback: v => `${v}조` } }
+          }
+        }
+      });
+
+      // Chart A6: Cash vs Debt -> Net Cash Bridge
+      destroyChart("A6");
+      charts.A6 = new Chart(document.getElementById("chartA6"), {
+        type: "bar",
+        data: {
+          labels: ["2025.12 (전기말)", "2026.09 (3분기말)"],
+          datasets: [
+            { label: "현금·단기금융상품 (조)", data: [24.9, 70.2], backgroundColor: "#45724E", borderRadius: 6 },
+            { label: "총차입금 (조)", data: [39.1, 11.2], backgroundColor: "#B84A43", borderRadius: 6 },
+            { label: "순현금 (현금성−차입금)", data: [-14.1, 59.0], backgroundColor: ctx => ctx.raw >= 0 ? "#3B6A9C" : "#C98D4F", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { font: commonFont, boxWidth: 11 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y > 0 ? "+" : ""}${ctx.parsed.y}조 원` } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: commonFont } },
+            y: { grid: { color: "#ECECE6" }, ticks: { font: commonFont, callback: v => `${v}조` } }
+          }
+        }
+      });
+    }
+
+    function renderExecSummaryTable() {
+      const tbody = document.getElementById("execSummaryTbody");
+      const rows = state.sumTab === "all"
+        ? state.summaryRows
+        : state.summaryRows.filter(r => r.block === state.sumTab);
+
+      let html = "";
+      let lastBlock = "";
+      rows.forEach(r => {
+        if (r.block !== lastBlock) {
+          lastBlock = r.block;
+          html += `<tr class="block-row"><td colspan="6">${r.blockTitle}</td></tr>`;
+        }
+        const diffCls = r.diff.startsWith("+") ? "pos" : (r.diff.startsWith("-") ? "neg" : "zero");
+        html += `
+          <tr>
+            <td style="font-weight:700;">${r.metric}</td>
+            <td class="num" style="font-weight:800;">${r.cur}</td>
+            <td class="num" style="color:var(--text-secondary);">${r.prev}</td>
+            <td class="num ${diffCls}">${r.diff}</td>
+            <td class="num ${diffCls}">${r.pct}</td>
+            <td style="color:var(--text-secondary);font-size:12px;">${r.note}</td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 5. ZONE B: BALANCE SHEET FILTERING (자산 / 부채 / 자본 / 자본금)
+    // =========================================================================
+    function getFilteredBS() {
+      const { major, sub, dir, size, search } = state.filters;
+      const q = search.trim().toLowerCase();
+      return state.bsData.filter(d => {
+        if (major === "자본금") {
+          if (d.sub !== "자본금") return false;
+        } else if (major !== "ALL") {
+          if (d.major !== major) return false;
+        }
+        if (sub !== "ALL" && d.sub !== sub) return false;
+
+        const diff = d.cur - d.prev;
+        if (dir === "UP" && diff <= 0) return false;
+        if (dir === "DOWN" && diff >= 0) return false;
+        if (dir === "FLAT" && diff !== 0) return false;
+
+        const absJo = Math.abs(d.cur) / 1e6;
+        if (size === "XL" && absJo < 50) return false;
+        if (size === "L" && (absJo < 10 || absJo >= 50)) return false;
+        if (size === "M" && (absJo < 1 || absJo >= 10)) return false;
+        if (size === "S" && absJo >= 1) return false;
+
+        if (q) {
+          const hay = `${d.major} ${d.sub} ${d.name} ${d.note}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function isCompletelyUnfiltered() {
+      const f = state.filters;
+      return f.major === "ALL" && f.sub === "ALL" && f.dir === "ALL" && f.size === "ALL" && f.search.trim() === "";
+    }
+
+    function populateSubSelect() {
+      const sel = document.getElementById("subSelect");
+      const { major } = state.filters;
+      const scoped = state.bsData.filter(d => {
+        if (major === "ALL") return true;
+        if (major === "자본금") return d.sub === "자본금";
+        return d.major === major;
+      });
+      const subs = [...new Set(scoped.map(d => d.sub))];
+      const prevVal = state.filters.sub;
+      sel.innerHTML = `<option value="ALL">전체 중분류 (${subs.length})</option>` +
+        subs.map(s => `<option value="${s}">${s}</option>`).join("");
+      if (subs.includes(prevVal)) {
+        sel.value = prevVal;
+      } else {
+        state.filters.sub = "ALL";
+        sel.value = "ALL";
+      }
+    }
+
+    function renderMajorPills() {
+      const t = getTotals();
+      const cnt = pred => state.bsData.filter(pred).length;
+      const items = [
+        { key: "ALL", name: "전체 (대차평균)", cnt: state.bsData.length, val: fmtVal(t.asset.cur), sub: `자산=부채+자본 (${fmtPct(t.asset.cur, t.asset.prev)})` },
+        { key: "자산", name: "자산", cnt: cnt(d => d.major === "자산"), val: fmtVal(t.asset.cur), sub: `유동 50.0% · 비유동 50.0% (${fmtPct(t.asset.cur, t.asset.prev)})` },
+        { key: "부채", name: "부채", cnt: cnt(d => d.major === "부채"), val: fmtVal(t.liab.cur), sub: `총자산의 ${((t.liab.cur / t.asset.cur) * 100).toFixed(1)}% (${fmtPct(t.liab.cur, t.liab.prev)})` },
+        { key: "자본", name: "자본 전체", cnt: cnt(d => d.major === "자본"), val: fmtVal(t.equity.cur), sub: `자기자본비율 ${((t.equity.cur / t.asset.cur) * 100).toFixed(1)}% (${fmtPct(t.equity.cur, t.equity.prev)})` },
+        { key: "자본금", name: "자본금만", cnt: cnt(d => d.sub === "자본금"), val: fmtVal(t.cap.cur, state.unit === "jo" ? "eok" : state.unit), sub: `우선주 1,195억 + 보통주 7,780억` }
+      ];
+      document.getElementById("majorPills").innerHTML = items.map(it => `
+        <button type="button" class="major-pill ${state.filters.major === it.key ? "active" : ""}" data-major="${it.key}">
+          <div class="major-pill-top">
+            <span class="major-pill-name">${it.name}</span>
+            <span class="major-pill-cnt">${it.cnt}개</span>
+          </div>
+          <div class="major-pill-val">${it.val}</div>
+          <div class="major-pill-sub">${it.sub}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderBSKPIs(filtered) {
+      const t = getTotals();
+      const unfiltered = isCompletelyUnfiltered();
+      const rawCur = filtered.reduce((s, d) => s + d.cur, 0);
+      const rawPrev = filtered.reduce((s, d) => s + d.prev, 0);
+
+      // Accounting rule: when unfiltered, show 자산총계 (= 부채+자본총계) = 535.4조 instead of 1,070.8조 (200%)
+      const displayCur = unfiltered ? t.asset.cur : rawCur;
+      const displayPrev = unfiltered ? t.asset.prev : rawPrev;
+      const displayDiff = displayCur - displayPrev;
+      const sharePct = t.asset.cur ? (displayCur / t.asset.cur) * 100 : 0;
+
+      const sortedByDiff = [...filtered].sort((a, b) => (b.cur - b.prev) - (a.cur - a.prev));
+      const topUp = sortedByDiff[0];
+      const topDown = [...filtered].sort((a, b) => (a.cur - a.prev) - (b.cur - b.prev))[0];
+      const topLargest = [...filtered].sort((a, b) => b.cur - a.cur)[0];
+
+      const effectiveUnit = (state.filters.major === "자본금" && state.unit === "jo") ? "eok" : state.unit;
+
+      const debtRatio = t.equity.cur ? ((t.liab.cur / t.equity.cur) * 100).toFixed(1) : "0.0";
+      const curRatio = t.curLiab.cur ? ((t.curAsset.cur / t.curLiab.cur) * 100).toFixed(1) : "0.0";
+
+      const kpis = [
+        {
+          label: unfiltered ? "자산총계 (=부채+자본)" : `${state.filters.major === "ALL" ? "필터" : state.filters.major} 합계 (3분기말)`,
+          val: fmtVal(displayCur, effectiveUnit),
+          sub: `전기말 ${fmtVal(displayPrev, effectiveUnit)} · ${filtered.length}개 계정`
+        },
+        {
+          label: "전기말 대비 증감",
+          val: fmtVal(displayDiff, effectiveUnit, true),
+          sub: `증감률 ${fmtPct(displayCur, displayPrev)}`
+        },
+        {
+          label: "자산총계 대비 비중",
+          val: `${sharePct.toFixed(sharePct < 1 ? 2 : 1)}%`,
+          sub: unfiltered ? "대차평균 100.0% 검증 완료" : `기준 자산총계 ${fmtVal(t.asset.cur)}`
+        },
+        {
+          label: "필터 내 최대 규모 계정",
+          val: topLargest ? fmtVal(topLargest.cur, effectiveUnit) : "-",
+          sub: topLargest ? `${topLargest.name}` : "해당 없음"
+        },
+        {
+          label: "최대 증가 계정",
+          val: topUp && (topUp.cur - topUp.prev) > 0 ? fmtVal(topUp.cur - topUp.prev, effectiveUnit, true) : "변동 없음",
+          sub: topUp && (topUp.cur - topUp.prev) > 0 ? `${topUp.name} (${fmtPct(topUp.cur, topUp.prev)})` : "증가 계정 없음"
+        },
+        {
+          label: (state.filters.major === "자본금" || state.filters.major === "자본") ? "자본금 (우선주+보통주)" : "부채비율 / 유동비율",
+          val: (state.filters.major === "자본금" || state.filters.major === "자본") ? fmtVal(t.cap.cur, "eok") : `${debtRatio}%`,
+          sub: (state.filters.major === "자본금" || state.filters.major === "자본")
+            ? `우선주 1,195억 · 보통주 7,780억`
+            : `유동비율 ${curRatio}% · 감소1위 ${topDown && (topDown.cur - topDown.prev) < 0 ? topDown.name : "-"}`
+        }
+      ];
+
+      document.getElementById("bsKpiGrid").innerHTML = kpis.map(k => `
+        <div class="bs-kpi">
+          <div class="bs-kpi-label">${k.label}</div>
+          <div class="bs-kpi-val">${k.val}</div>
+          <div class="bs-kpi-sub" title="${k.sub}">${k.sub}</div>
+        </div>
+      `).join("");
+
+      // Active filter chips & headline
+      const chips = [];
+      if (state.filters.major !== "ALL") chips.push(`대분류: ${state.filters.major}`);
+      if (state.filters.sub !== "ALL") chips.push(`중분류: ${state.filters.sub}`);
+      if (state.filters.dir !== "ALL") chips.push(`증감: ${state.filters.dir === "UP" ? "증가(+)" : state.filters.dir === "DOWN" ? "감소(-)" : "변동없음"}`);
+      if (state.filters.size !== "ALL") chips.push(`규모: ${document.querySelector(`#sizeSelect option[value="${state.filters.size}"]`).textContent}`);
+      if (state.filters.search.trim()) chips.push(`검색: "${state.filters.search.trim()}"`);
+
+      document.getElementById("activeChips").innerHTML = chips.length
+        ? chips.map(c => `<span class="f-chip">${c}</span>`).join("")
+        : `<span class="f-chip" style="background:var(--bg-soft);color:var(--text-secondary);">전체 재무상태표 34개 계정 표시 중</span>`;
+
+      document.getElementById("filterResultHeadline").textContent = unfiltered
+        ? `대차총계 ${fmtVal(t.asset.cur)} (= 부채 ${fmtVal(t.liab.cur)} + 자본 ${fmtVal(t.equity.cur)} · 자본금 8,975억)`
+        : `필터 결과 ${filtered.length}개 계정 · 합계 ${fmtVal(displayCur, effectiveUnit)} (전기말 대비 ${fmtVal(displayDiff, effectiveUnit, true)})`;
+    }
+
+    function renderBSCharts(filtered) {
+      const t = getTotals();
+      const commonFont = { family: "'Pretendard Variable', Pretendard, sans-serif", size: 11.5 };
+      const u = state.unit;
+      const uLabel = unitSuffix(u);
+
+      // Chart B1: Asset / Liability / Equity / Capital Stock comparison
+      destroyChart("B1");
+      const b1Keys = ["자산", "부채", "자본", "자본금"];
+      const b1Prev = [t.asset.prev, t.liab.prev, t.equity.prev, t.cap.prev].map(v => toUnitNum(v, u));
+      const b1Cur = [t.asset.cur, t.liab.cur, t.equity.cur, t.cap.cur].map(v => toUnitNum(v, u));
+      const b1Colors = b1Keys.map((k, idx) => {
+        const base = ["#3B6A9C", "#8A6A46", "#45724E", "#6A6652"][idx];
+        if (state.filters.major === "ALL" || state.filters.major === k) return base;
+        return base + "44";
+      });
+
+      charts.B1 = new Chart(document.getElementById("chartB1"), {
+        type: "bar",
+        data: {
+          labels: ["자산총계", "부채총계", "자본총계", "자본금 (우선+보통)"],
+          datasets: [
+            { label: `전기말 (${uLabel})`, data: b1Prev, backgroundColor: "#D8D9D3", borderRadius: 6 },
+            { label: `3분기말 (${uLabel})`, data: b1Cur, backgroundColor: b1Colors, borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          onClick: (_, els) => {
+            if (!els.length) return;
+            const clicked = b1Keys[els[0].index];
+            state.filters.major = (state.filters.major === clicked) ? "ALL" : clicked;
+            state.filters.sub = "ALL";
+            populateSubSelect();
+            renderAllBS();
+          },
+          plugins: {
+            legend: { position: "top", labels: { font: commonFont, boxWidth: 12 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString("ko-KR")} ${uLabel}` } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: commonFont } },
+            y: {
+              type: state.b1Scale === "log" ? "logarithmic" : "linear",
+              grid: { color: "#ECECE6" },
+              ticks: { font: commonFont }
+            }
+          }
+        }
+      });
+
+      // Chart B2: Filtered Account Composition Donut
+      destroyChart("B2");
+      const b2Unit = (state.filters.major === "자본금" && u === "jo") ? "eok" : u;
+      const b2ULabel = unitSuffix(b2Unit);
+      const posSorted = [...filtered].filter(d => d.cur > 0).sort((a, b) => b.cur - a.cur);
+      const topN = posSorted.slice(0, 7);
+      const restSum = posSorted.slice(7).reduce((s, d) => s + d.cur, 0);
+      const dLabels = topN.map(d => d.name);
+      const dVals = topN.map(d => toUnitNum(d.cur, b2Unit));
+      if (restSum > 0) { dLabels.push(`기타 (${posSorted.length - 7}개)`); dVals.push(toUnitNum(restSum, b2Unit)); }
+
+      const donutPalette = ["#3B6A9C","#45724E","#8A6A46","#7FA2C7","#89A98A","#B89D7A","#6A6652","#C8C6BC"];
+      document.getElementById("b2Title").textContent = `${state.filters.major === "ALL" ? "전체 계정" : state.filters.major} 구성비 도넛`;
+      document.getElementById("b2Sub").textContent = `필터된 ${filtered.length}개 계정 중 상위 비중 (${b2ULabel})`;
+
+      charts.B2 = new Chart(document.getElementById("chartB2"), {
+        type: "doughnut",
+        data: {
+          labels: dLabels.length ? dLabels : ["데이터 없음"],
+          datasets: [{ data: dVals.length ? dVals : [1], backgroundColor: donutPalette, borderColor: "#FFFFFF", borderWidth: 2 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          cutout: "58%",
+          plugins: {
+            legend: { position: "right", labels: { font: { ...commonFont, size: 11 }, boxWidth: 11, padding: 8 } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const share = total ? ((ctx.parsed / total) * 100).toFixed(1) : 0;
+                  return `${ctx.label}: ${ctx.parsed.toLocaleString("ko-KR")} ${b2ULabel} (${share}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Chart B3: Sub-Category Comparison (click to filter sub-category)
+      destroyChart("B3");
+      const subOrder = ["유동자산", "비유동자산", "유동부채", "비유동부채", "자본금", "자본잉여·이익잉여금"];
+      const subMap = {};
+      state.bsData.forEach(d => {
+        if (!subMap[d.sub]) subMap[d.sub] = { cur: 0, prev: 0 };
+        subMap[d.sub].cur += d.cur;
+        subMap[d.sub].prev += d.prev;
+      });
+      const activeSubs = subOrder.filter(s => subMap[s]);
+      Object.keys(subMap).forEach(s => { if (!activeSubs.includes(s)) activeSubs.push(s); });
+
+      charts.B3 = new Chart(document.getElementById("chartB3"), {
+        type: "bar",
+        data: {
+          labels: activeSubs,
+          datasets: [
+            { label: `전기말 (${uLabel})`, data: activeSubs.map(s => toUnitNum(subMap[s].prev, u)), backgroundColor: "#DCDCD4", borderRadius: 5 },
+            {
+              label: `3분기말 (${uLabel})`,
+              data: activeSubs.map(s => toUnitNum(subMap[s].cur, u)),
+              backgroundColor: activeSubs.map(s => {
+                const isSelected = state.filters.sub === "ALL" || state.filters.sub === s;
+                const col = s.includes("자산") ? "#3B6A9C" : (s.includes("부채") ? "#8A6A46" : (s === "자본금" ? "#6A6652" : "#45724E"));
+                return isSelected ? col : col + "44";
+              }),
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          onClick: (_, els) => {
+            if (!els.length) return;
+            const clickedSub = activeSubs[els[0].index];
+            state.filters.sub = (state.filters.sub === clickedSub) ? "ALL" : clickedSub;
+            if (state.filters.sub !== "ALL") state.filters.major = "ALL";
+            populateSubSelect();
+            document.getElementById("subSelect").value = state.filters.sub;
+            renderAllBS();
+          },
+          plugins: { legend: { position: "top", labels: { font: commonFont, boxWidth: 12 } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { ...commonFont, size: 11 } } },
+            y: { grid: { color: "#ECECE6" }, ticks: { font: commonFont } }
+          }
+        }
+      });
+
+      // Chart B4: Diverging Top 10 Change Bar (auto-switches to Balance Comparison if all diffs are 0, e.g., 자본금)
+      destroyChart("B4");
+      const allZeroDiff = filtered.length > 0 && filtered.every(d => d.cur === d.prev);
+      const b4Unit = (state.filters.major === "자본금" && u === "jo") ? "eok" : u;
+      const b4ULabel = unitSuffix(b4Unit);
+      const topChange = allZeroDiff
+        ? [...filtered].sort((a, b) => b.cur - a.cur).slice(0, 10)
+        : [...filtered]
+            .sort((a, b) => Math.abs(b.cur - b.prev) - Math.abs(a.cur - a.prev))
+            .slice(0, 10)
+            .sort((a, b) => (b.cur - b.prev) - (a.cur - a.prev));
+
+      document.getElementById("b4Title").textContent = allZeroDiff
+        ? `${state.filters.major} 계정 규모 비교 (전기 대비 변동 없음 → 잔액 표시)`
+        : `${state.filters.major === "ALL" ? "전체" : state.filters.major} 증감액 TOP ${topChange.length} (발산형)`;
+
+      charts.B4 = new Chart(document.getElementById("chartB4"), {
+        type: "bar",
+        data: {
+          labels: topChange.map(d => d.name.length > 14 ? d.name.slice(0, 13) + "…" : d.name),
+          datasets: [{
+            label: allZeroDiff ? `3분기말 잔액 (${b4ULabel})` : `증감액 (${b4ULabel})`,
+            data: topChange.map(d => toUnitNum(allZeroDiff ? d.cur : (d.cur - d.prev), b4Unit)),
+            backgroundColor: allZeroDiff ? ["#3B6A9C", "#45724E", "#8A6A46"] : topChange.map(d => (d.cur - d.prev) >= 0 ? "#45724E" : "#B84A43"),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => allZeroDiff
+                  ? `${topChange[ctx.dataIndex].name}: ${ctx.parsed.x.toLocaleString("ko-KR")} ${b4ULabel} (전기말 동일)`
+                  : `${topChange[ctx.dataIndex].name}: ${ctx.parsed.x > 0 ? "+" : ""}${ctx.parsed.x.toLocaleString("ko-KR")} ${b4ULabel}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: "#ECECE6" }, ticks: { font: commonFont } },
+            y: { grid: { display: false }, ticks: { font: { ...commonFont, size: 11 } } }
+          }
+        }
+      });
+
+      // Chart B5: 100% Structure Shift (Assets & Financing)
+      destroyChart("B5");
+      const pctOf = (v, tot) => tot ? +((v / tot) * 100).toFixed(2) : 0;
+      charts.B5 = new Chart(document.getElementById("chartB5"), {
+        type: "bar",
+        data: {
+          labels: ["2025.12 자산", "2026.09 자산", "2025.12 부채·자본", "2026.09 부채·자본"],
+          datasets: [
+            { label: "유동자산", data: [pctOf(t.curAsset.prev, t.asset.prev), pctOf(t.curAsset.cur, t.asset.cur), 0, 0], backgroundColor: "#3B6A9C", stack: "s1" },
+            { label: "비유동자산", data: [pctOf(t.nonCurAsset.prev, t.asset.prev), pctOf(t.nonCurAsset.cur, t.asset.cur), 0, 0], backgroundColor: "#A9C5E3", stack: "s1" },
+            { label: "유동부채", data: [0, 0, pctOf(t.curLiab.prev, t.asset.prev), pctOf(t.curLiab.cur, t.asset.cur)], backgroundColor: "#8A6A46", stack: "s1" },
+            { label: "비유동부채", data: [0, 0, pctOf(t.nonCurLiab.prev, t.asset.prev), pctOf(t.nonCurLiab.cur, t.asset.cur)], backgroundColor: "#D1BE9F", stack: "s1" },
+            { label: "자본금", data: [0, 0, pctOf(t.cap.prev, t.asset.prev), pctOf(t.cap.cur, t.asset.cur)], backgroundColor: "#272823", stack: "s1" },
+            { label: "이익잉여금·기타자본", data: [0, 0, pctOf(t.capSurplus.prev, t.asset.prev), pctOf(t.capSurplus.cur, t.asset.cur)], backgroundColor: "#45724E", stack: "s1" }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { font: { ...commonFont, size: 10.5 }, boxWidth: 10, padding: 8 } },
+            tooltip: { callbacks: { label: ctx => ctx.parsed.y ? `${ctx.dataset.label}: ${ctx.parsed.y}%` : "" } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: commonFont } },
+            y: { stacked: true, max: 100, grid: { color: "#ECECE6" }, ticks: { font: commonFont, callback: v => `${v}%` } }
+          }
+        }
+      });
+
+      // Chart B6: Scatter (Size vs Growth %) OR Health Radar
+      destroyChart("B6");
+      if (state.b6Mode === "scatter") {
+        document.getElementById("b6Title").textContent = "필터 계정 규모 vs 증감률 분포 (버블 차트)";
+        document.getElementById("b6Sub").textContent = `X축: 당기말 금액(${uLabel}) · Y축: 전기말 대비 증감률(%)`;
+        const groups = { 자산: [], 부채: [], 자본: [] };
+        filtered.forEach(d => {
+          const pct = Math.max(-120, Math.min(450, +rawPct(d.cur, d.prev).toFixed(1)));
+          const r = Math.max(5, Math.min(18, Math.sqrt(Math.abs(d.cur) / 1e6) * 1.4));
+          (groups[d.major] || groups.자산).push({ x: toUnitNum(d.cur, u), y: pct, r, name: d.name, realPct: fmtPct(d.cur, d.prev) });
+        });
+        charts.B6 = new Chart(document.getElementById("chartB6"), {
+          type: "bubble",
+          data: {
+            datasets: [
+              { label: "자산", data: groups.자산, backgroundColor: "rgba(59,106,156,0.68)", borderColor: "#3B6A9C" },
+              { label: "부채", data: groups.부채, backgroundColor: "rgba(138,106,70,0.68)", borderColor: "#8A6A46" },
+              { label: "자본·자본금", data: groups.자본, backgroundColor: "rgba(69,114,78,0.72)", borderColor: "#45724E" }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "top", labels: { font: commonFont, boxWidth: 11 } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.raw.name}: ${ctx.raw.x.toLocaleString("ko-KR")} ${uLabel} (${ctx.raw.realPct})`
+                }
+              }
+            },
+            scales: {
+              x: { title: { display: true, text: `3분기말 금액 (${uLabel})`, font: commonFont }, grid: { color: "#ECECE6" }, ticks: { font: commonFont } },
+              y: { title: { display: true, text: "증감률 (%)", font: commonFont }, grid: { color: "#ECECE6" }, ticks: { font: commonFont, callback: v => `${v}%` } }
+            }
+          }
+        });
+      } else {
+        document.getElementById("b6Title").textContent = "재무건전성·수익성 6대 핵심 지수 레이더 (100점 환산)";
+        document.getElementById("b6Sub").textContent = "전기(2025) 대비 당기(2026.3Q) 종합 재무 체력 비교";
+        charts.B6 = new Chart(document.getElementById("chartB6"), {
+          type: "radar",
+          data: {
+            labels: ["자기자본비율", "단기유동성", "저부채안정성", "영업이익률", "현금창출력", "순현금체력"],
+            datasets: [
+              { label: "2025 기준", data: [71, 52, 65, 18, 35, 25], backgroundColor: "rgba(180,180,170,0.28)", borderColor: "#9A9A90", pointRadius: 3 },
+              { label: "2026.3Q", data: [80, 96, 92, 95, 94, 98], backgroundColor: "rgba(59,106,156,0.28)", borderColor: "#3B6A9C", pointRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: "top", labels: { font: commonFont, boxWidth: 11 } } },
+            scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 10 } }, pointLabels: { font: commonFont } } }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. VISUALIZATION 13: 3-COLUMN HIERARCHY MATRIX & SORTABLE TABLE
+    // =========================================================================
+    function renderMatrix(filtered) {
+      const t = getTotals();
+      const filteredSet = new Set(filtered.map(d => `${d.major}|${d.sub}|${d.name}`));
+      const cols = [
+        { major: "자산", cls: "asset", title: "자산 (Assets)", tot: t.asset.cur, barCol: "#3B6A9C" },
+        { major: "부채", cls: "liab", title: "부채 (Liabilities)", tot: t.liab.cur, barCol: "#8A6A46" },
+        { major: "자본", cls: "equity", title: "자본 · 자본금 (Equity)", tot: t.equity.cur, barCol: "#45724E" }
+      ];
+
+      document.getElementById("matrixGrid").innerHTML = cols.map(c => {
+        const allItems = state.bsData.filter(d => d.major === c.major).sort((a, b) => b.cur - a.cur);
+        const hasMatch = allItems.some(d => filteredSet.has(`${d.major}|${d.sub}|${d.name}`));
+        const dimmed = !hasMatch ? "dimmed" : "";
+        const itemsHtml = allItems.map(d => {
+          const match = filteredSet.has(`${d.major}|${d.sub}|${d.name}`);
+          const share = c.tot ? Math.max(0, (d.cur / c.tot) * 100) : 0;
+          const diff = d.cur - d.prev;
+          const dCls = diff > 0 ? "pos" : (diff < 0 ? "neg" : "zero");
+          const isCap = d.sub === "자본금";
+          const itemUnit = (isCap && state.unit === "jo") ? "eok" : state.unit;
+          const idx = state.bsData.indexOf(d);
+          return `
+            <div class="m-item ${isCap ? "highlight" : ""}" style="${match ? "" : "opacity:0.28;"}" data-idx="${idx}">
+              <div class="m-item-top">
+                <span class="m-item-name" title="${d.name}">${isCap ? "★ " : ""}${d.name}</span>
+                <span>${fmtVal(d.cur, itemUnit)}</span>
+              </div>
+              <div class="m-bar-track"><div class="m-bar-fill" style="width:${Math.min(100, Math.max(2, share))}%;background:${isCap ? "#6A6652" : c.barCol};"></div></div>
+              <div class="m-item-bot">
+                <span>${d.sub} · ${share.toFixed(share < 1 ? 2 : 1)}%</span>
+                <span class="${dCls}">${fmtPct(d.cur, d.prev)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="matrix-col ${dimmed}">
+            <div class="matrix-head ${c.cls}">
+              <h4>${c.title}</h4>
+              <span>${fmtVal(c.tot)}</span>
+            </div>
+            <div class="matrix-list">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBSTable(filtered) {
+      const t = getTotals();
+      const unfiltered = isCompletelyUnfiltered();
+      const rawCur = filtered.reduce((s, d) => s + d.cur, 0);
+      const rawPrev = filtered.reduce((s, d) => s + d.prev, 0);
+      const baseForFilterShare = unfiltered ? t.asset.cur : rawCur;
+      const effectiveUnit = (state.filters.major === "자본금" && state.unit === "jo") ? "eok" : state.unit;
+
+      const sorted = [...filtered].sort((a, b) => {
+        const { key, dir } = state.sort;
+        const mult = dir === "asc" ? 1 : -1;
+        const getVal = item => {
+          if (key === "diff") return item.cur - item.prev;
+          if (key === "pct") return rawPct(item.cur, item.prev);
+          if (key === "assetShare") return t.asset.cur ? (item.cur / t.asset.cur) * 100 : 0;
+          return item[key];
+        };
+        const va = getVal(a), vb = getVal(b);
+        if (typeof va === "string") return va.localeCompare(vb, "ko") * mult;
+        return (va - vb) * mult;
+      });
+
+      document.getElementById("tableCountBadge").textContent = `${sorted.length}개 계정 표시 중`;
+
+      document.getElementById("bsTableBody").innerHTML = sorted.length ? sorted.map(d => {
+        const diff = d.cur - d.prev;
+        const dCls = diff > 0 ? "pos" : (diff < 0 ? "neg" : "zero");
+        const aShare = t.asset.cur ? (d.cur / t.asset.cur) * 100 : 0;
+        const fShare = baseForFilterShare ? (d.cur / baseForFilterShare) * 100 : 0;
+        const isCap = d.sub === "자본금";
+        const rowUnit = (isCap && state.unit === "jo") ? "eok" : effectiveUnit;
+        const idx = state.bsData.indexOf(d);
+        return `
+          <tr class="clickable" data-idx="${idx}">
+            <td><span class="cat-badge ${isCap ? "cat-자본금" : "cat-" + d.major}">${isCap ? "자본 · 자본금" : d.major}</span></td>
+            <td style="color:var(--text-secondary);font-weight:600;">${d.sub}</td>
+            <td style="font-weight:700;">${d.name}</td>
+            <td style="color:var(--text-muted);font-size:11.5px;">${d.note || "-"}</td>
+            <td class="num">${fmtVal(d.prev, rowUnit)}</td>
+            <td class="num" style="font-weight:800;">${fmtVal(d.cur, rowUnit)}</td>
+            <td class="num ${dCls}">${fmtVal(diff, rowUnit, true)}</td>
+            <td class="num ${dCls}">${fmtPct(d.cur, d.prev)}</td>
+            <td class="num">${aShare.toFixed(Math.abs(aShare) < 1 ? 2 : 1)}%</td>
+            <td class="num">${fShare.toFixed(Math.abs(fShare) < 1 ? 2 : 1)}%</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--text-muted);">선택한 필터 조건에 일치하는 계정이 없습니다.</td></tr>`;
+
+      const footCur = unfiltered ? t.asset.cur : rawCur;
+      const footPrev = unfiltered ? t.asset.prev : rawPrev;
+      const footDiff = footCur - footPrev;
+      const footShare = t.asset.cur ? (footCur / t.asset.cur) * 100 : 0;
+      document.getElementById("bsTableFoot").innerHTML = `
+        <tr>
+          <td colspan="4">${unfiltered ? "대차총계 검증 (자산총계 = 부채총계 + 자본총계)" : `필터 결과 소계 (${sorted.length}개 계정)`}</td>
+          <td class="num">${fmtVal(footPrev, effectiveUnit)}</td>
+          <td class="num">${fmtVal(footCur, effectiveUnit)}</td>
+          <td class="num ${footDiff >= 0 ? "pos" : "neg"}">${fmtVal(footDiff, effectiveUnit, true)}</td>
+          <td class="num">${fmtPct(footCur, footPrev)}</td>
+          <td class="num">${footShare.toFixed(footShare < 1 ? 2 : 1)}%</td>
+          <td class="num">${unfiltered ? "100.0%" : "100.0%"}</td>
+        </tr>
+      `;
+    }
+
+    function openDetailModal(idx) {
+      const d = state.bsData[idx];
+      if (!d) return;
+      const t = getTotals();
+      const diff = d.cur - d.prev;
+      const groupTot = d.major === "자산" ? t.asset.cur : (d.major === "부채" ? t.liab.cur : t.equity.cur);
+      const aShare = t.asset.cur ? (d.cur / t.asset.cur) * 100 : 0;
+      const gShare = groupTot ? (d.cur / groupTot) * 100 : 0;
+      const maxV = Math.max(Math.abs(d.cur), Math.abs(d.prev), 1);
+
+      document.getElementById("modalCat").textContent = `${d.major} > ${d.sub}${d.note ? " · 주석 " + d.note : ""}`;
+      document.getElementById("modalTitle").textContent = d.name;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="modal-grid">
+          <div class="modal-stat"><div class="modal-stat-k">3분기말 (2026.09.30)</div><div class="modal-stat-v">${fmtVal(d.cur, "eok")}</div><div style="font-size:11px;color:var(--text-muted);">${Math.round(d.cur).toLocaleString("ko-KR")} 백만 원</div></div>
+          <div class="modal-stat"><div class="modal-stat-k">전기말 (2025.12.31)</div><div class="modal-stat-v">${fmtVal(d.prev, "eok")}</div><div style="font-size:11px;color:var(--text-muted);">${Math.round(d.prev).toLocaleString("ko-KR")} 백만 원</div></div>
+          <div class="modal-stat"><div class="modal-stat-k">전기말 대비 증감</div><div class="modal-stat-v ${diff >= 0 ? "pos" : "neg"}">${fmtVal(diff, "eok", true)}</div><div style="font-size:11px;color:var(--text-secondary);">증감률 ${fmtPct(d.cur, d.prev)}</div></div>
+          <div class="modal-stat"><div class="modal-stat-k">비중 분석</div><div class="modal-stat-v">${aShare.toFixed(aShare < 1 ? 2 : 1)}%</div><div style="font-size:11px;color:var(--text-secondary);">${d.major} 내 비중 ${gShare.toFixed(gShare < 1 ? 2 : 1)}%</div></div>
+        </div>
+        <div style="background:var(--bg-soft);border-radius:10px;padding:12px;">
+          <div style="font-size:11.5px;font-weight:800;margin-bottom:8px;">전기말 vs 3분기말 시각 비교</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>전기말 (2025.12)</span><strong>${fmtVal(d.prev, "eok")}</strong></div>
+              <div style="height:10px;background:#E2E3DC;border-radius:999px;overflow:hidden;"><div style="height:100%;width:${(Math.abs(d.prev)/maxV)*100}%;background:#A8AEA4;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>3분기말 (2026.09)</span><strong>${fmtVal(d.cur, "eok")}</strong></div>
+              <div style="height:10px;background:#E2E3DC;border-radius:999px;overflow:hidden;"><div style="height:100%;width:${(Math.abs(d.cur)/maxV)*100}%;background:${diff >= 0 ? "#3B6A9C" : "#B84A43"};"></div></div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    // =========================================================================
+    // 7. MULTI-SHEET EXCEL PARSER (SheetJS)
+    // =========================================================================
+    function parseNumericCell(val) {
+      if (typeof val === "number") return val;
+      if (val === null || val === undefined) return NaN;
+      const cleaned = String(val).replace(/,/g, "").replace(/조|억|원|%|p/g, "").trim();
+      if (!cleaned || cleaned === "-") return NaN;
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    function parseExcelWorkbook(wb, filename) {
+      let parsedBS = [];
+      let parsedSummary = [];
+
+      // 1) Parse 재무상태표 sheet (or first balance-sheet-like sheet)
+      const bsSheetName = wb.SheetNames.find(n => n.includes("재무상태표")) || wb.SheetNames[0];
+      if (bsSheetName) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[bsSheetName], { header: 1, raw: true });
+        // Detect if structured flat table (대분류/중분류/계정) or DART hierarchical sheet
+        const headerRowIdx = rows.findIndex(r => r && r.some(c => String(c || "").includes("과목") || String(c || "").includes("계정")));
+        if (headerRowIdx >= 0) {
+          const hdr = rows[headerRowIdx].map(c => String(c || "").trim());
+          const hasMajorCol = hdr.some(h => h.includes("대분류"));
+          if (hasMajorCol) {
+            const iMaj = hdr.findIndex(h => h.includes("대분류"));
+            const iSub = hdr.findIndex(h => h.includes("중분류"));
+            const iName = hdr.findIndex(h => h.includes("과목") || h.includes("계정"));
+            const iNote = hdr.findIndex(h => h.includes("주석"));
+            const iCur = hdr.findIndex(h => h.includes("당기") || h.includes("3분기") || h.includes("2026"));
+            const iPrev = hdr.findIndex(h => h.includes("전기") || h.includes("2025"));
+            for (let r = headerRowIdx + 1; r < rows.length; r++) {
+              const row = rows[r]; if (!row) continue;
+              const name = String(row[iName] || "").trim();
+              const cur = parseNumericCell(row[iCur]);
+              const prev = parseNumericCell(row[iPrev]);
+              if (!name || Number.isNaN(cur)) continue;
+              parsedBS.push({
+                major: String(row[iMaj] || "자산").trim(),
+                sub: String(row[iSub] || "기타").trim(),
+                name,
+                note: iNote >= 0 ? String(row[iNote] || "").trim() : "",
+                cur,
+                prev: Number.isNaN(prev) ? 0 : prev
+              });
+            }
+          } else {
+            // DART-style hierarchical 재무상태표 parser
+            let curMajor = "자산";
+            let curSub = "유동자산";
+            const iNote = hdr.findIndex(h => h.includes("주석"));
+            const iCur = hdr.findIndex(h => h.includes("58기") || h.includes("당기") || h.includes("2026"));
+            const iPrev = hdr.findIndex(h => h.includes("57기") || h.includes("전기") || h.includes("2025"));
+            const colCur = iCur >= 0 ? iCur : 2;
+            const colPrev = iPrev >= 0 ? iPrev : 3;
+
+            for (let r = headerRowIdx + 1; r < rows.length; r++) {
+              const row = rows[r]; if (!row || !row[0]) continue;
+              const label = String(row[0]).replace(/\s+/g, " ").trim();
+              const compact = label.replace(/\s+/g, "");
+              if (!label || compact.includes("총계") || compact.includes("검증")) continue;
+
+              if (compact === "자산") { curMajor = "자산"; continue; }
+              if (compact === "부채") { curMajor = "부채"; continue; }
+              if (compact === "자본") { curMajor = "자본"; continue; }
+
+              if (compact.includes("유동자산") && !compact.includes("비유동") && !compact.includes("기타")) { curSub = "유동자산"; continue; }
+              if (compact.includes("비유동자산") && !compact.includes("기타")) { curSub = "비유동자산"; continue; }
+              if (compact.includes("유동부채") && !compact.includes("비유동") && !compact.includes("기타")) { curSub = "유동부채"; continue; }
+              if (compact.includes("비유동부채") && !compact.includes("기타")) { curSub = "비유동부채"; continue; }
+              if (/^[ⅠI]+\.?자본금$/.test(compact)) { curSub = "자본금"; continue; }
+
+              const curVal = parseNumericCell(row[colCur]);
+              const prevVal = parseNumericCell(row[colPrev]);
+              if (Number.isNaN(curVal)) continue;
+
+              const cleanName = label.replace(/^[0-9]+\.\s*/, "").replace(/^[ⅠⅡⅢⅣ]+\.\s*/, "").trim();
+              const subName = (curMajor === "자본" && !cleanName.includes("자본금")) ? "자본잉여·이익잉여금" : curSub;
+              parsedBS.push({
+                major: curMajor,
+                sub: subName,
+                name: cleanName,
+                note: iNote >= 0 ? String(row[iNote] || "").trim() : "",
+                cur: curVal,
+                prev: Number.isNaN(prevVal) ? 0 : prevVal
+              });
+            }
+          }
+        }
+      }
+
+      // 2) Parse 요약_대시보드 sheet if present
+      const dashSheetName = wb.SheetNames.find(n => n.includes("대시보드") || n.includes("요약"));
+      if (dashSheetName) {
+        const ws = wb.Sheets[dashSheetName];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false });
+        let curBlock = "profit";
+        let curBlockTitle = "① 수익성 핵심 지표 (1~9월 누적)";
+        rows.forEach(r => {
+          if (!r || !r[0]) return;
+          const c0 = String(r[0]).trim();
+          if (c0.startsWith("①")) { curBlock = "profit"; curBlockTitle = c0; return; }
+          if (c0.startsWith("②")) { curBlock = "health"; curBlockTitle = c0; return; }
+          if (c0.startsWith("③")) { curBlock = "cash"; curBlockTitle = c0; return; }
+          if (r[1] && !c0.includes("삼성전자") && !c0.includes("도담")) {
+            parsedSummary.push({
+              block: curBlock,
+              blockTitle: curBlockTitle,
+              metric: c0,
+              cur: String(r[1] || "-").trim(),
+              prev: String(r[2] || "-").trim(),
+              diff: String(r[3] || "-").trim(),
+              pct: String(r[4] || "-").trim(),
+              note: String(r[5] || "").trim()
+            });
+          }
+        });
+      }
+
+      if (parsedBS.length >= 3) state.bsData = parsedBS;
+      if (parsedSummary.length >= 5) state.summaryRows = parsedSummary;
+
+      document.getElementById("dataStatus").textContent =
+        `● 업로드 완료: ${filename} · 요약 ${state.summaryRows.length}지표 / 재무상태표 ${state.bsData.length}계정`;
+
+      resetFilters(false);
+      renderEverything();
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+          parseExcelWorkbook(wb, file.name);
+        } catch (err) {
+          alert("엑셀 파일을 읽는 중 오류가 발생했습니다: " + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // =========================================================================
+    // 8. MASTER RENDER & EVENTS
+    // =========================================================================
+    function renderAllBS() {
+      const filtered = getFilteredBS();
+      renderMajorPills();
+      renderBSKPIs(filtered);
+      renderBSCharts(filtered);
+      renderMatrix(filtered);
+      renderBSTable(filtered);
+    }
+
+    function renderEverything() {
+      document.getElementById("zone-exec").classList.toggle("hidden", state.view === "bs");
+      document.getElementById("zone-bs").classList.toggle("hidden", state.view === "exec");
+
+      if (state.view !== "bs") {
+        renderExecKPIs();
+        renderExecCharts();
+        renderExecSummaryTable();
+      }
+      if (state.view !== "exec") {
+        populateSubSelect();
+        renderAllBS();
+      }
+    }
+
+    function resetFilters(rerender = true) {
+      state.filters = { major: "ALL", sub: "ALL", dir: "ALL", size: "ALL", search: "" };
+      document.getElementById("dirSelect").value = "ALL";
+      document.getElementById("sizeSelect").value = "ALL";
+      document.getElementById("searchInput").value = "";
+      populateSubSelect();
+      if (rerender) renderAllBS();
+    }
+
+    // Bind Events
+    document.querySelectorAll("[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        renderEverything();
+      });
+    });
+
+    document.querySelectorAll("[data-unit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-unit]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.unit = btn.dataset.unit;
+        renderAllBS();
+      });
+    });
+
+    document.querySelectorAll("[data-a1-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-a1-mode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.a1Mode = btn.dataset.a1Mode;
+        renderExecCharts();
+      });
+    });
+
+    document.querySelectorAll("[data-a5-period]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-a5-period]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.a5Period = btn.dataset.a5Period;
+        renderExecCharts();
+      });
+    });
+
+    document.querySelectorAll("[data-b1-scale]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-b1-scale]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.b1Scale = btn.dataset.b1Scale;
+        renderBSCharts(getFilteredBS());
+      });
+    });
+
+    document.querySelectorAll("[data-b6-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-b6-mode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.b6Mode = btn.dataset.b6Mode;
+        renderBSCharts(getFilteredBS());
+      });
+    });
+
+    document.getElementById("summaryTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-sum]");
+      if (!btn) return;
+      document.querySelectorAll("[data-sum]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.sumTab = btn.dataset.sum;
+      renderExecSummaryTable();
+    });
+
+    document.getElementById("majorPills").addEventListener("click", e => {
+      const pill = e.target.closest("[data-major]");
+      if (!pill) return;
+      state.filters.major = pill.dataset.major;
+      state.filters.sub = "ALL";
+      populateSubSelect();
+      renderAllBS();
+    });
+
+    document.getElementById("subSelect").addEventListener("change", e => { state.filters.sub = e.target.value; renderAllBS(); });
+    document.getElementById("dirSelect").addEventListener("change", e => { state.filters.dir = e.target.value; renderAllBS(); });
+    document.getElementById("sizeSelect").addEventListener("change", e => { state.filters.size = e.target.value; renderAllBS(); });
+    document.getElementById("searchInput").addEventListener("input", e => { state.filters.search = e.target.value; renderAllBS(); });
+    document.getElementById("resetFilterBtn").addEventListener("click", () => resetFilters(true));
+
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        state.sort.dir = (state.sort.key === key && state.sort.dir === "desc") ? "asc" : "desc";
+        state.sort.key = key;
+        renderBSTable(getFilteredBS());
+      });
+    });
+
+    document.getElementById("bsTableBody").addEventListener("click", e => {
+      const tr = e.target.closest("tr[data-idx]");
+      if (tr) openDetailModal(Number(tr.dataset.idx));
+    });
+    document.getElementById("matrixGrid").addEventListener("click", e => {
+      const item = e.target.closest(".m-item[data-idx]");
+      if (item) openDetailModal(Number(item.dataset.idx));
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
+    });
+
+    // Excel Upload Drag & Drop
+    const fileInput = document.getElementById("fileInput");
+    const dropZone = document.getElementById("dropZone");
+    fileInput.addEventListener("change", e => { if (e.target.files[0]) handleFile(e.target.files[0]); fileInput.value = ""; });
+    ["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove("dragover"); }));
+    dropZone.addEventListener("drop", e => { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      state.bsData = DEFAULT_BS_DATA.map(d => ({ ...d }));
+      state.summaryRows = DEFAULT_SUMMARY_ROWS.map(d => ({ ...d }));
+      document.getElementById("dataStatus").textContent = "● 기본 내장 데이터 활성 · 요약_대시보드(25지표) + 재무상태표(34계정)";
+      resetFilters(false);
+      renderEverything();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const filtered = getFilteredBS();
+      const header = ["대분류","중분류","세부계정","주석","전기말(백만원)","3분기말(백만원)","증감액(백만원)","증감률"];
+      const lines = [header.join(",")].concat(filtered.map(d => [
+        `"${d.major}"`, `"${d.sub}"`, `"${d.name}"`, `"${d.note}"`, d.prev, d.cur, d.cur - d.prev, `"${fmtPct(d.cur, d.prev)}"`
+      ].join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `삼성전자_재무상태표_${state.filters.major}_필터결과.csv`;
+      a.click();
+    });
+
+    // Rail active highlight on click
+    document.querySelectorAll(".rail-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".rail-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Optional URL query params (?view=bs|exec|all & ?major=자산|부채|자본|자본금)
+    const params = new URLSearchParams(window.location.search);
+    if (["all", "exec", "bs"].includes(params.get("view"))) {
+      state.view = params.get("view");
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+    }
+    if (["ALL", "자산", "부채", "자본", "자본금"].includes(params.get("major"))) {
+      state.filters.major = params.get("major");
+    }
+
+    // Initial Render
+    renderEverything();
+  </script>
+</body>
+</html>
